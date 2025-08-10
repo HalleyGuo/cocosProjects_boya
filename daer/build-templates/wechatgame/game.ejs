@@ -1,0 +1,100 @@
+function __initApp () {  // init app
+globalThis.__wxRequire = require;  // FIX: require cannot work in separate engine 
+require('./web-adapter');
+//const firstScreen = require('./first-screen');
+
+<%- include(cocosTemplate, {}) %>
+
+// Adapt for IOS, swap if opposite
+if (canvas){
+    var _w = canvas.width;
+    var _h = canvas.height;
+    if (screen.width < screen.height) {
+        if (canvas.width > canvas.height) {
+            _w = canvas.height;
+            _h = canvas.width;
+        }
+    } else {
+        if (canvas.width < canvas.height) {
+            _w = canvas.height;
+            _h = canvas.width;
+        }
+    }
+    canvas.width = _w;
+    canvas.height = _h;
+}
+// Adjust initial canvas size
+if (canvas && window.devicePixelRatio >= 2) {canvas.width *= 2; canvas.height *= 2;}
+
+const importMap = require("<%= importMapFile%>").default;
+System.warmup({
+    importMap,
+    importMapUrl: '<%= importMapFile%>',
+    defaultHandler: (urlNoSchema) => {
+        require('.' + urlNoSchema);
+    },
+    handlers: {
+        'plugin:': (urlNoSchema) => {
+            requirePlugin(urlNoSchema);
+        },
+        'project:': (urlNoSchema) => {
+            require(urlNoSchema);
+        },
+    },
+});
+
+/**
+* Fetch WebAssembly binaries.
+* 
+* Whereas WeChat expects the argument passed to `WebAssembly.instantiate`
+* to be file path and the path should be relative from project's root dir,
+* we do the path conversion and directly return the converted path.
+* 
+* @param path The path to `.wasm` file **relative from engine's out dir**(no leading `./`).
+* See 'assetURLFormat' field of build engine options.
+*/
+function fetchWasm(path) {
+   const engineDir = 'cocos-js'; // Relative from project out
+   return `${engineDir}/${path}`;
+}
+GetPromise().then(() => {
+   return System.import('<%= applicationJs %>');
+}).then((module) => {
+   return GetPromise().then(() => Promise.resolve(module));
+}).then(({ Application }) => {
+    return new Application();
+}).then((application) => {
+   return GetPromise().then(() => Promise.resolve(application));
+}).then((application) => {
+   return onApplicationCreated(application);
+}).catch((err) => {
+   console.error(err);
+});
+
+function GetPromise() {
+   return new Promise((resolve, reject) => {
+       resolve();
+   });
+}
+
+
+function onApplicationCreated(application) {
+    return System.import('cc').then((module) => {
+        return GetPromise().then(() => Promise.resolve(module));
+    }).then((cc) => {
+        require('./engine-adapter');
+        return application.init(cc);
+    }).then(() => {
+        return GetPromise().then(() => application.start());
+    });
+}
+
+}  // init app
+
+// NOTE: on WeChat Android end, we can only get the correct screen size at the second tick of game.
+var sysInfo = wx.getSystemInfoSync();
+if (sysInfo.platform.toLocaleLowerCase() === 'android') {
+    GameGlobal.requestAnimationFrame (__initApp);
+} else {
+    __initApp();
+}

@@ -1,0 +1,12 @@
+{
+  "name": "DaGunZi",
+  "uuid": "1a83e6bc-4177-4797-bb0c-98dba3503ebf",
+  "version": "3.6.2",
+  "_sourceId": "c30b28da-749e-479b-bcb6-cecd8d7be9e3",
+  "creator": {
+    "version": "3.6.2"
+  },
+  "dependencies": {
+    "crypto-ts": "^1.0.2"
+  }
+}

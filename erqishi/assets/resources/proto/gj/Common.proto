@@ -1,0 +1,136 @@
+package Common;
+
+//闷人信息
+message MenInfo
+{
+	optional int32 fromUid = 1;
+	optional int32 toUid = 2;
+	optional int32 rank = 3;
+}
+
+//烧牌信息
+message ShaoInfo
+{
+	optional int32 fromUid = 1;
+	optional int32 toUid = 2;
+	optional int32 count = 3;
+}
+
+//玩家
+message UserInfo
+{
+	optional int32 seatId = 1;//座位号
+	optional int64 userId = 2;//userId
+	optional int32 isReady = 3;//是否准备(0，1)
+	optional int32 isAi = 4;//是否托管(0，1)
+	optional int32 isOnline = 5;//是否在线(0，1)
+	optional int64 money = 6;//钱
+	optional string strUserInfo = 7;
+	repeated int32 origCards = 8;//原始手牌
+	repeated int32 leftCards = 9;//剩下的手牌
+	optional int32 cardCount = 10;
+	optional int32 rank = 11;
+	optional int32 revoStat = 12;
+	optional int32 dianStat = 13;
+	optional int32 xuanStat = 14;
+	optional bool isMen = 15;
+	optional int32 shaoStat = 16;  
+	optional int32 buy4Stat = 17;
+	optional int32 playStat = 18;
+	optional int32 tributeStat = 19;
+}
+
+//连打信息
+message ContInfo {
+	optional bool flag = 1;
+	optional int32 num = 2;
+	optional int32 total = 3;
+	optional BrokeInfo brokeInfo = 4;
+	optional OfflineInfo offlineInfo = 5;
+}
+
+message BrokeInfo {
+	repeated int32 users = 1;
+}
+
+message OfflineInfo {
+	repeated ContMoney punishs = 1;
+	repeated ContMoney awards = 2;	
+}
+
+//连打金钱信息
+message ContMoney {
+	optional int32 uid = 1;
+	optional int32 money = 2;
+}
+
+message RoomCfg {
+	optional int32 level = 1;
+	optional int32 baseChip = 2;
+}
+
+message RevoInfo {
+	optional int32 revoUid = 1;
+	optional int32 oppoUid = 2;
+	optional int32 winner = 3;
+	optional int32 rank = 4;
+}
+
+message PayCardInfo {	
+	optional int32 fromUid = 1;
+	optional int32 toUid = 2;
+	repeated int32 cards = 3;
+	optional int32 type = 4;
+	optional int32 num = 5;
+}
+
+//买牌信息
+message BuyCardInfo {
+	optional int32 buyUid = 1;
+	optional int32 sellUid = 2;
+	optional int32 sellCard = 3;
+	optional int32 moneyCard = 4;
+	optional int32 cardValue = 5;
+	optional int32 errCode = 6;
+}
+
+//房间信息
+message RoomInfo {
+	optional RoomCfg roomCfg = 1;
+	optional int32 roomStat = 2;
+	optional UserInfo user = 3;
+	repeated UserInfo others = 4;
+	optional ContInfo contInfo = 5;  
+	repeated PayCardInfo payTributes = 6;
+	repeated PayCardInfo rtnTributes = 7;
+	repeated BuyCardInfo buyCards = 8;
+	optional RevoInfo revoInfo = 9;
+	optional GameRound curRound = 10;
+	repeated ShareInfo shareList = 11;
+	repeated MenInfo menList = 12;
+	repeated ShaoInfo shaoList = 13;
+}
+
+message PlayInfo {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	repeated int32 cards  = 3;
+	optional int32 type = 4;
+	optional int32 extId = 5;
+	optional int32 errCode = 6;
+}
+
+message GameRound {
+	repeated int32 users = 1;
+	optional int32 opcode = 2;
+	optional int32 countdown = 3;
+	optional PlayInfo lastPlay = 4;
+	optional PlayInfo lastRecord = 5;
+}
+
+message ShareInfo {
+	optional int32 uid = 1;
+	optional int32 shareType = 2;
+	optional string shareParam = 3;
+	optional int32 extend = 4;
+}

@@ -1,0 +1,14 @@
+{
+  "splash-setting": {
+    "url": "project://build-templates/wechatgame/splash.png",
+    "displayWatermark": false,
+    "clearColor": {
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "w": 1
+    },
+    "displayRatio": 3,
+    "totalTime": 0
+  }
+}

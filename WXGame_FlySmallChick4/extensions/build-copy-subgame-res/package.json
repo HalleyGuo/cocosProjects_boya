@@ -1,0 +1,31 @@
+{
+    "name": "build-copy-subgame-res",
+    "title": "替换游戏资源",
+    "package_version": 2,
+    "version": "1.0.0",
+    "author": "Cocos Creator",
+    "description": "i18n:cocos-build-template.description",
+    "contributions": {
+        "builder": "./dist/builder.js",
+        "assets": {
+            "menu": {
+              "methods": "./dist/assets-menu.js",
+              "createMenu": "onCreateMenu",
+              "assetMenu": "onAssetMenu",
+              "dbMenu": "onDBMenu",
+              "panelMenu": "onPanelMenu"
+            }
+        }
+    },
+    "dependencies": {
+        "@types/fs-extra": "^5.0.4",
+        "fs-extra": "^10.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.9.4"
+    },
+    "scripts": {
+        "build": "tsc -b",
+        "watch": "tsc -w"
+    }
+}

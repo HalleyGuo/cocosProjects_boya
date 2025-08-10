@@ -1,0 +1,188 @@
+{
+  "log": {
+    "level": 4
+  },
+  "common": {
+    "polyfills": {
+      "asyncFunctions": true
+    },
+    "buildPath": "project://build",
+    "outputName": "android",
+    "mainBundleCompressionType": "merge_dep",
+    "platform": "android",
+    "mainBundleIsRemote": false,
+    "replaceSplashScreen": true,
+    "server": "https://dfqppic.266.com/dfqp/wechatgame/erqishi/2032",
+    "sourceMaps": false,
+    "useBuiltinServer": false,
+    "debug": false,
+    "name": "JinanGouJi",
+    "md5Cache": true
+  },
+  "BuildTaskManager": {
+    "taskMap": {
+      "1692171278514": {
+        "type": "build",
+        "id": "1692171278514",
+        "progress": 1,
+        "state": "success",
+        "stage": "build",
+        "message": "2025-3-26 11:53:16 Build success in 135812 ms!",
+        "options": {
+          "name": "JinanGouJi",
+          "platform": "wechatgame",
+          "buildPath": "project://build",
+          "debug": false,
+          "md5Cache": false,
+          "skipCompressTexture": false,
+          "sourceMaps": false,
+          "polyfills": {
+            "asyncFunctions": false
+          },
+          "experimentalEraseModules": false,
+          "useBuiltinServer": false,
+          "mainBundleIsRemote": false,
+          "mainBundleCompressionType": "subpackage",
+          "replaceSplashScreen": true,
+          "startScene": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+          "outputName": "wechatgame_dev",
+          "scenes": [
+            {
+              "url": "db://assets/scenes/main/mainScene.scene",
+              "uuid": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+              "inBundle": false
+            },
+            {
+              "url": "db://assets/scenes/run/runScene.scene",
+              "uuid": "8b2976db-098d-4f5e-8aa3-97c5278edb4f",
+              "inBundle": false
+            }
+          ],
+          "web-desktop": [],
+          "packages": {
+            "cocos-service": {
+              "configID": "ca3d8a",
+              "services": [],
+              "__version__": "3.0.4"
+            },
+            "wechatgame": {
+              "startSceneAssetBundle": false,
+              "orientation": "portrait",
+              "appid": "wx2bf2e3f57c7b9745",
+              "buildOpenDataContextTemplate": true,
+              "separateEngine": false,
+              "wasm": "wasm",
+              "enabelWebGL2": "off",
+              "__version__": "1.0.2"
+            },
+            "build-copy-subgame-res": {
+              "needCopy": "fal",
+              "selectGame": "gejiumj",
+              "__version__": "1.0.0"
+            }
+          },
+          "__version__": "1.3.3",
+          "wechatgame": [],
+          "server": "https://dfqppic.266.com/dfqp/wechatgame/erqishi/2032"
+        },
+        "time": "2025-3-26 11:51",
+        "dirty": false
+      },
+      "1743146923512": {
+        "type": "build",
+        "id": "1743146923512",
+        "progress": 1,
+        "state": "success",
+        "stage": "build",
+        "message": "2025-4-22 17:50:56 Build success in 105386 ms!",
+        "options": {
+          "name": "jngj",
+          "platform": "android",
+          "buildPath": "project://build",
+          "debug": false,
+          "md5Cache": false,
+          "skipCompressTexture": false,
+          "sourceMaps": false,
+          "polyfills": {
+            "asyncFunctions": false
+          },
+          "experimentalEraseModules": false,
+          "useBuiltinServer": false,
+          "mainBundleIsRemote": false,
+          "mainBundleCompressionType": "merge_dep",
+          "replaceSplashScreen": false,
+          "startScene": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+          "outputName": "android",
+          "scenes": [
+            {
+              "url": "db://assets/scenes/main/mainScene.scene",
+              "uuid": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+              "inBundle": false
+            },
+            {
+              "url": "db://assets/scenes/run/runScene.scene",
+              "uuid": "8b2976db-098d-4f5e-8aa3-97c5278edb4f",
+              "inBundle": false
+            }
+          ],
+          "android": [],
+          "packages": {
+            "android": {
+              "packageName": "com.boyaa.erqishi",
+              "orientation": {
+                "portrait": false,
+                "upsideDown": false,
+                "landscapeRight": true,
+                "landscapeLeft": true
+              },
+              "apiLevel": 28,
+              "appABIs": [
+                "arm64-v8a",
+                "armeabi-v7a",
+                "x86",
+                "x86_64"
+              ],
+              "useDebugKeystore": true,
+              "keystorePath": "",
+              "keystorePassword": "",
+              "keystoreAlias": "",
+              "keystoreAliasPassword": "",
+              "appBundle": false,
+              "androidInstant": false,
+              "remoteUrl": "",
+              "sdkPath": "",
+              "ndkPath": "",
+              "renderBackEnd": {
+                "vulkan": false,
+                "gles3": true,
+                "gles2": true
+              },
+              "swappy": false,
+              "__version__": "1.0.1"
+            },
+            "cocos-service": {
+              "configID": "ca3d8a",
+              "services": [],
+              "__version__": "3.0.4"
+            },
+            "build-copy-subgame-res": {
+              "needCopy": "fal",
+              "selectGame": "fxjmj",
+              "__version__": "1.0.0"
+            },
+            "native": {
+              "encrypted": false,
+              "xxteaKey": "c1nqqHnkJDNbaRtV",
+              "compressZip": false,
+              "JobSystem": "none",
+              "__version__": "1.0.2"
+            }
+          },
+          "__version__": "1.3.3"
+        },
+        "time": "2025-4-22 17:49",
+        "dirty": false
+      }
+    }
+  }
+}

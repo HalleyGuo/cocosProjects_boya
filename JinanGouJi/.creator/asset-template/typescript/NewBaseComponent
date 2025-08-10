@@ -1,0 +1,55 @@
+/**
+ * Name = <%Name%>
+ * URL = <%URL%>
+ * Time = <%DateTime%>
+ * Author = <%Author%>
+ *
+ * Life: onLoad-->onEnable->start->update->lateUpdate->onDisable->onDestroy
+ * 
+ */
+
+import {EventTouch, _decorator, Node } from 'cc';
+import { BaseComponent } from './vc/BaseComponent';
+const { ccclass, property, menu } = _decorator;
+ 
+@ccclass('<%Name%>')
+@menu('prefab/temp/<%Name%>')
+export class <%Name%> extends BaseComponent {
+    /** 属性说明 */
+    @property({ tooltip: "属性说明", type: Node })
+    private nodeExample: Node | null = null;
+
+    // 定义需要监听的事件
+    event_defents = {
+        // [AppEvent.xxxx]: "funcName",
+    }
+
+    onLoad() {
+
+    };
+
+
+    start() {
+
+    };
+
+    /** 初始化界面 */
+    initView() {
+
+    };
+
+    /** 更新界面 */
+    updateView() {
+
+    };
+
+    /** 关闭 */
+    onClickClose(event: EventTouch, custom: string) {
+
+    };
+
+    /** 销毁 */
+    onDestroy() {
+
+    };
+}

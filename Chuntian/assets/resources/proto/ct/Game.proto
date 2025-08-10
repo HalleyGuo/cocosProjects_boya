@@ -1,0 +1,177 @@
+import "ct/Common.proto";
+package Game;
+
+//房间信息
+message RoomInfo
+{
+	optional int64 tai = 1; //台费
+	optional int64 di = 2;  //底注
+	optional int32 bankSeatId = 3; //座位号
+	optional int32 roomLevel = 4;//场次level
+	optional string extendInfo = 5;//扩展字段
+}
+
+//玩家
+message UserInfo
+{
+	optional int32 seatId = 1;//座位号
+	optional int64 userId = 2;//userId
+	optional int32 isReady = 3;//是否准备(0，1)
+	optional int32 isAi = 4;//是否托管(0，1)
+	optional string strUserInfo = 5;
+	optional int64 money = 6;
+	optional int32 isOnline = 7;//是否在线(0，1)
+	repeated int32 cards = 8;
+	optional int32 rank = 9;
+	optional int32 isObseverUser = 10; // 是否旁观
+	optional int32 cardCount = 11; // 牌的数量
+}
+
+message UserOperateHistory
+{
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	optional int32 startTime = 3; // 废弃，因为客户端时间可能和服务器时间有差不好计算，直接算出给到客户端
+	optional int32 timeout = 4;	// 废弃，因为客户端时间可能和服务器时间有差不好计算，直接算出给到客户端
+	optional BaoChunResp baochunData = 5;// 报春操作
+	optional BankerProcessBaoChunReq processBaochunData = 6;// 批复操作
+	optional Common.PlayInfo playData = 7;// 打牌操作
+	optional int32 countdown = 8;	
+}
+
+
+// 服务器消息都以response结尾，客户端消息以request结尾
+//登录(进桌)
+message UserLoginRoomResp
+{
+	optional int32 baseChip = 1; // 底注
+	optional int32 tableStat = 2; // 桌子状态，1，wait，2play,3over
+	optional UserInfo user = 3; // 用户信息
+	repeated UserInfo others = 4; // 其它用户信息
+	optional int32 roomStat = 5;
+	optional int32 bankerId = 6; // 庄家id
+	optional int32 baochunUserId = 7; // 报春玩家
+	optional Common.RoomCfg roomCfg = 8;
+	optional Common.PlayInfo last = 9;
+	repeated UserOperateHistory current = 10;
+}
+
+
+//游戏开始
+message GameStartResp
+{
+	repeated int32 players = 1;	// 玩家列表
+}
+
+//定庄家
+message DingZhuangResp{
+	optional int32 uid = 1;		// 庄家id
+}
+
+//发牌
+message DealCardsResp {
+	repeated DealCardInfo dealCards = 1;
+}
+
+message DealCardInfo {
+	optional int32 uid = 1;		// 持有者
+	repeated int32 cards = 2;	// 牌点数组
+	optional int32 count = 3;	// 牌数量
+}
+
+//广播自然春玩家
+message ZiRanChunResp{
+	optional int32 uid = 1;	// 春天玩家
+	optional int32 type = 2; // 牌型
+	repeated int32 cards = 3;	// 牌点数组
+}
+// 广播报春 
+message BaoChunStart{
+	optional int32 uid = 1;		// 玩家id
+	optional int32 countdown = 2;		// 倒计时
+}
+//玩家选择是否报春
+message BaoChunResp{
+	optional int32 uid = 1;		// 玩家id
+	optional int32 isChooseBaoChun = 2;		// 0 不报，1报
+}
+
+//广播庄家批复报春玩家
+message BankerProcessBaoChunStart{
+	optional int32 uid = 1;		// 玩家id
+	optional int32 countdown = 2;		// 倒计时
+	optional int32 bankerId = 3; // 庄家id
+}
+//庄家批复报春玩家结果
+message BankerProcessBaoChunReq{
+	optional int32 bankerId = 1;		// 庄家id
+	optional int32 uid = 2;				// 报春玩家
+	optional int32 isAgree = 3;		// 庄家是否同意玩家报春，0不同意，1同意
+}
+
+// 广播开始打牌(整个游戏开始)
+message PlayStartResp{
+	optional int32 uid = 1;		// 玩家id
+	optional int32 isNew = 2;	// 是否新的一轮
+	optional int32 countdown = 3;		// 倒计时
+	optional int32 opcode = 4;			// 操作
+}
+// 广播用户开始出牌
+message UserPlayStartResp{
+	optional int32 uid = 1;		// 玩家id
+	optional int32 isNew = 2;	// 是否新的一轮
+	optional int32 countdown = 3;		// 倒计时
+	optional int32 opcode = 4;			// 操作
+	optional Common.PlayInfo lastPlayInfo = 5; // 最后出牌数据
+}
+
+
+
+//通知玩家出牌
+message OutCardResp{
+	optional int32 uid = 1;		// 玩家id
+}
+//玩家出牌请求
+message OutCardReq{
+	optional int32 uid = 1;		// 玩家id
+	repeated int32 cards = 2;	// 牌点数组
+	optional int32 count = 3;	// 牌数量
+	optional int32 op = 4;		// 0 不出，1出
+}
+
+
+//游戏结束
+message GameOVerResp
+{
+	repeated UserResultResp results = 1;
+	optional int32 isObseverUser = 2;// 是否旁观
+	optional ZiRanChunResp ziRanchunData = 3; // 自然春信息
+}
+
+message UserResultResp
+{
+	optional int32 uid = 1;		  // 玩家id
+	repeated int32 leftCards = 2; // 剩余牌数
+	optional int32 winMoney = 3;  // 赢得钱
+	optional int32 leftMoney = 4; // 剩余钱
+	optional int32 exp = 5;		  // 获得经验
+	optional int32 isWiner = 6;	  // 是否获胜 0 不是， 1是
+	optional int32 multiple = 7;  // 倍数
+	optional int32 isZiranChun = 8;  // 是否自然春 0 不是， 1是,2是春天
+	optional int32 baseChips  = 9;   // 底注
+	optional string tips  = 10;   // 提示信息
+	optional int32 isChuntian = 11;  // 是否春天
+	optional int32 isBaoChun = 12;  // 是否报春
+}
+
+message BroastAI
+{
+	optional int32 uid = 1;		  // 玩家id
+	optional int32 isAI = 2; 	  // 0表示取消托管，1表示托管
+}
+
+//重连
+message UserReconnectResp
+{
+	
+}

@@ -1,0 +1,24 @@
+{
+  "common": {
+    "server": "https://dfqppic.266.com/dfqp/wechatgame/erqishi/2032",
+    "outputName": "wechatgame",
+    "experimentalEraseModules": false,
+    "debug": false,
+    "useBuiltinServer": false,
+    "sourceMaps": false,
+    "name": "JinanGouJi",
+    "md5Cache": true
+  },
+  "options": {
+    "wechatgame": {
+      "startSceneAssetBundle": false,
+      "orientation": "portrait",
+      "appid": "wx2bf2e3f57c7b9745",
+      "buildOpenDataContextTemplate": true,
+      "separateEngine": false,
+      "wasm": "wasm",
+      "enabelWebGL2": "off",
+      "__version__": "1.0.2"
+    }
+  }
+}

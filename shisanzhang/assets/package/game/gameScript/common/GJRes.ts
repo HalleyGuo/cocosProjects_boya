@@ -1,0 +1,259 @@
+/**
+ * Name = GJRes
+ * URL = db://assets/package/game/common/GJRes.ts
+ * Time = Wed Jun 08 2022 16:26:38 GMT+0800 (中国标准时间)
+ * Author = xueya
+ *
+ */
+
+import { GamePackage } from "../../../base/config/GameRes";
+import { GetUIID, inf_LayerType, UIID } from "../../../base/config/UIConfig";
+
+export class GJUIID extends UIID {
+	/**游戏设置界面*/
+	static GameSettingPrefab = GetUIID();
+	/**游戏规则界面*/
+	static GameRulePrefab = GetUIID();
+	/**玩家信息界面*/
+	static GameUserInfoPrefab = GetUIID();
+	/**游戏结算界面*/
+	static GameOverRoundPrefab = GetUIID();
+	// /**游戏上轮界面*/
+	// static GameLastOutCardPrefab = GetUIID();
+	// /**游戏底牌界面*/
+	// static GameBottomCardPrefab = GetUIID();
+	/**游戏玩牌规则界面*/
+	static GameCardRulePrefab = GetUIID();
+}
+
+export const GJRes = {
+	// /**游戏场景所有预制体*/
+	//时间显示
+	Prefab_GameTime: { bundle: GamePackage.GAME_REMOTE, path: "prefab/timePrefab" },
+	//菜单窗口
+	Prefab_GameMenu: { bundle: GamePackage.GAME_REMOTE, path: "prefab/menuPrefab" },
+	//设置界面                           
+	// Prefab_GameSetting: { bundle: GamePackage.GAME_REMOTE, path: "prefab/settingPrefab" },
+	//操作界面
+	Prefab_GameOperation: { bundle: GamePackage.GAME_REMOTE, path: "prefab/operationPrefab" },
+	//操作提示界面
+	Prefab_GameOperationTips: { bundle: GamePackage.GAME_REMOTE, path: "prefab/operationTipPrefab" },
+	//规则界面
+	Prefab_GameRule: { bundle: GamePackage.GAME_REMOTE, path: "prefab/rulePrefab" },
+	//游戏信息面板
+	Prefab_GameInfoPanel: { bundle: GamePackage.GAME_REMOTE, path: "prefab/infoPanelPrefab" },
+	//玩家信息界面
+	Prefab_GameUserInfo: { bundle: GamePackage.GAME_REMOTE, path: "prefab/GameHeadInfoPrefab" },
+	//玩家头像配置
+	Prefab_GameUserHead: { bundle: GamePackage.GAME_REMOTE, path: "prefab/UserPrefab" },
+	//玩家准备手势
+	Prefab_GamePrepare: { bundle: GamePackage.GAME_REMOTE, path: "prefab/preparePrefab" },
+	//玩家准备手势
+	Prefab_PlayerOutCardStatus: { bundle: GamePackage.GAME_REMOTE, path: "prefab/userOutCardStatePrefab" },
+	//游戏扑克预制体
+	Prefab_GamePoker: { bundle: GamePackage.GAME_REMOTE, path: "prefab/cardPrefab" },
+	//游戏表情预制体
+	Prefab_GameExpression: { bundle: GamePackage.GAME_REMOTE, path: "prefab/expressionPrefab" },
+	//游戏消息气泡预制体
+	Prefab_GameChatBubble: { bundle: GamePackage.GAME_REMOTE, path: "prefab/chatBubblePrefab" },
+	//游戏内闹钟预制体
+	Prefab_GameClock: { bundle: GamePackage.GAME_REMOTE, path: "prefab/clockPrefab" },
+	// //游戏底牌界面预制体
+	// Prefab_GameBaseCard: { bundle: GamePackage.GAME_REMOTE, path: "prefab/baseCardPrefab" },
+	//游戏结算界面
+	Prefab_GameOverRound: { bundle: GamePackage.GAME_REMOTE, path: "prefab/gameOverPrefab" },
+	// //游戏抓分节点
+	// Prefab_GameScore: { bundle: GamePackage.GAME_REMOTE, path: "prefab/scoreTipPrefab" },
+	//游戏发牌预制体
+	Prefab_DealCard: { bundle: GamePackage.GAME_REMOTE, path: "prefab/dealCardsPrefab" },
+	//游戏出牌修饰节点
+	Prefab_OutCardDecorate: { bundle: GamePackage.GAME_REMOTE, path: "prefab/outCardDecoratePrefab" },
+	//游戏头像牌数量节点
+	Prefab_HeadCardNum: { bundle: GamePackage.GAME_REMOTE, path: "prefab/headCardNumPrefab" },
+	//游戏玩牌规则节点
+	Prefab_GameCardRule: { bundle: GamePackage.GAME_REMOTE, path: "prefab/gameCardRulePrefab" },
+
+    
+    ////////////////////////////////////// 私人房 ////////////////////////////////////////
+    //私人房
+    Prefab_GamePrivate: { bundle: GamePackage.GAME_REMOTE, path: "prefab/GamePrivatePrefab" },
+    //私人房玩家节点
+	Prefab_NodeUserPrivate: { bundle: GamePackage.GAME_REMOTE, path: "prefab/NodeUserPrivatePrefab" },
+	
+
+	/**图片资源*/
+	//性别图标-男
+	Picture_UserSex_boy: { bundle: GamePackage.GAME_REMOTE, path: "image/sex_boy2" },
+	//性别图标-女
+	Picture_UserSex_girl: { bundle: GamePackage.GAME_REMOTE, path: "image/sex_girl2" },
+
+	//对家扣
+	Picture_DuiJiaKou: { bundle: GamePackage.GAME_REMOTE, path: "image/operation/koulin1" },
+	//对家改
+	Picture_DuiJiaGai: { bundle: GamePackage.GAME_REMOTE, path: "image/operation/gai1" },
+
+	//结算界面-人物图片-失败
+	Picture_Lose_people: { bundle: GamePackage.GAME_REMOTE, path: "image/lose_people/spriteFrame" },
+	//结算界面-人物图片-胜利
+	Picture_Win_people: { bundle: GamePackage.GAME_REMOTE, path: "image/win_people/spriteFrame" },
+	//结算界面-失败Logo
+	Picture_Lose_logo: { bundle: GamePackage.GAME_REMOTE, path: "image/loseNode_bg/spriteFrame" },
+	//结算界面-胜利Logo
+	Picture_Win_logo: { bundle: GamePackage.GAME_REMOTE, path: "image/winNode_bg/spriteFrame" },
+
+	//设置-关闭状态-按钮
+	Picture_Setting_Btn_close: { bundle: GamePackage.GAME_REMOTE, path: "image/switch_off_bg/spriteFrame" },
+	//设置-开启状态-按钮
+	Picture_Setting_Btn_open: { bundle: GamePackage.GAME_REMOTE, path: "image/switch_on_bg/spriteFrame" },
+
+	//默认头像-男
+	Picture_UserBigHead_boy: { bundle: GamePackage.GAME_REMOTE, path: "image/big_male_head" },
+	//默认头像-女
+	Picture_UserBigHead_girl: { bundle: GamePackage.GAME_REMOTE, path: "image/big_female_head" },
+	//游戏头像牌数量节点
+	Picture_HeadCardLessThan10: { bundle: GamePackage.GAME_REMOTE, path: "image/head/less_than10/spriteFrame" },
+	
+	Picture_Liang_RedHeart_Four: { bundle: GamePackage.GAME_REMOTE, path: "image/room/liang_redHeart_four/spriteFrame" },
+	//干标志
+	Picture_Liang_Gan_Icon: { bundle: GamePackage.GAME_REMOTE, path: "image/room/isgan/spriteFrame" },
+	//暗干标志
+	Picture_Liang_AnGan_Icon: { bundle: GamePackage.GAME_REMOTE, path: "image/room/angan/spriteFrame" },
+	//要A亮牌列表
+	Picture_Liang_Yao_A:{ bundle: GamePackage.GAME_REMOTE, path: "image/room/small_A{0}/spriteFrame" },
+	//牌型同花顺
+	Picture_PaiXing_LINE_SAME_COLOR:{ bundle: GamePackage.GAME_REMOTE, path: "image/paixing/line_same_color/spriteFrame" },
+	//牌型四张
+	Picture_PaiXing_QUAD:{ bundle: GamePackage.GAME_REMOTE, path: "image/paixing/quad/spriteFrame" },
+	//牌型四带一
+	Picture_PaiXing_QUAD_ONE:{ bundle: GamePackage.GAME_REMOTE, path: "image/paixing/quad_one/spriteFrame" },
+	//牌型同花
+	Picture_PaiXing_SAME_COLOR:{ bundle: GamePackage.GAME_REMOTE, path: "image/paixing/same_color/spriteFrame" },
+	//牌型顺子
+	Picture_PaiXing_STRAIGHT:{ bundle: GamePackage.GAME_REMOTE, path: "image/paixing/straight/spriteFrame" },
+	//牌型三张
+	Picture_PaiXing_TRIPLE:{ bundle: GamePackage.GAME_REMOTE, path: "image/paixing/triple/spriteFrame" },
+	//牌型三带对
+	Picture_PaiXing_TRIPLE_TWO:{ bundle: GamePackage.GAME_REMOTE, path: "image/paixing/triple_two/spriteFrame" },
+	
+	//首出牌标志
+	Picture_First_OutCard: { bundle: GamePackage.GAME_REMOTE, path: "image/card/firstOut/spriteFrame" },
+
+	/**图集资源*/
+	//牌-大
+	Atlas_Game_Card_Big: { bundle: GamePackage.GAME_REMOTE, path: "image/card/card" },
+	//牌-小
+	Atlas_Game_Card_Small: { bundle: GamePackage.GAME_REMOTE, path: "image/card/smallCard" },
+	//游戏时间电量提示
+	Atlas_Game_TimeTips: { bundle: GamePackage.GAME_REMOTE, path: "image/timePanel/timePanel" },
+	//级牌数字
+	Atlas_Game_JiPai_Num: { bundle: GamePackage.GAME_REMOTE, path: "image/timePanel/area_num" },
+	//结算时下一局等级
+	Atlas_Game_Next_Level: { bundle: GamePackage.GAME_REMOTE, path: "image/playerLevel" },
+	//牌桌提示图集
+	Atlas_Game_Desk_Tips: { bundle: GamePackage.GAME_REMOTE, path: "image/operation/operationTips" },
+	//玩家操作提示图
+	Atlas_Game_Opt_Tips: { bundle: GamePackage.GAME_REMOTE, path: "image/operation/optShow" },
+	//飘分数字
+	Atlas_Game_Add_Score: { bundle: GamePackage.GAME_REMOTE, path: "image/addScore" },
+
+	//聊天通用表情
+	Common_GameFace_Normal: { bundle: GamePackage.GAME_REMOTE, path: "image/chat/expression" },
+	//牌桌对局信息图标
+	Atlas_Game_Info_Panel: { bundle: GamePackage.GAME_REMOTE, path: "image/gameInfoPanel" },
+
+
+	/**音效资源*/
+	//背景音乐
+	Music_BG: { bundle: GamePackage.GAME_REMOTE, path: "audio/Audio_Game_Back" },
+    /** 互动表情 */
+    InteractProp: { bundle: GamePackage.GAME_REMOTE, path: "audio/interactProp/Prop_{0}" },
+
+
+	//牌的点击音效
+	Audio_Card_Click: { bundle: GamePackage.GAME_REMOTE, path: "audio/Audio_Card_Click" },
+	//发牌音效
+	Audio_Deal_Card: { bundle: GamePackage.GAME_REMOTE, path: "audio/Audio_Deal_Card" },
+	//发牌音效
+	// Audio_User_AI: { bundle: GamePackage.GAME_REMOTE, path: "audio/Audio_User_AI" },
+	//出牌
+	Audio_Smash_Card: { bundle: GamePackage.GAME_REMOTE, path: "audio/Audio_Smash_Card" },
+	//输
+	Audio_You_Lose: { bundle: GamePackage.GAME_REMOTE, path: "audio/Audio_You_Lose" },
+	//赢
+	Audio_You_Win: { bundle: GamePackage.GAME_REMOTE, path: "audio/Audio_You_Win" },
+    /** 快捷聊天音效:男 */
+    QuickChatXiaoBo: { bundle: GamePackage.GAME_REMOTE, path: "audio/chatxiaobo/" },
+    /** 快捷聊天音效:女 */
+    QuickChatXiaoYa: { bundle: GamePackage.GAME_REMOTE, path: "audio/chatxiaoya/" },
+
+    //炸弹
+    Audio_CardType_Bomb: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/Audio_CardType_Bomb" },
+    //计数
+    Audio_CardCount: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/cardCount_{0}_{1}" },
+    //逢亮必跟
+    Audio_CardType_Liang_Gen: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/Audio_Liang_Gen_{0}" },
+    //牌型
+    Audio_CardType: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/pattern/audio_{0}_{1}_{2}" },
+    //不要
+    Audio_Pass: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/Audio_Pass_{0}" },
+	//操作音效
+    Audio_Operation: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/operate/op_{0}_{1}_{2}" },
+	//不干操作音效
+    Audio_BuGan: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/operate/BuGan_{0}" },
+	//干操作音效
+    Audio_Gan: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/operate/Gan_{0}" },
+	//要A操作音效
+    Audio_YaoA: { bundle: GamePackage.GAME_REMOTE, path: "audio/hongshi/operate/yaoA_{0}_{1}" },
+	//按钮点击音效
+	Audio_Button_Click: { bundle: GamePackage.DEFAULT, path: "audio/Audio_Button_Click" },
+	
+
+
+	//互动道具动画
+	Spine_Hddj: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hdprops/HD_daoju" },
+	// 红包动画
+	Spine_PROP_HB: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hdprops/hb" },
+	// 鞭炮动画
+	Spine_PROP_BP: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hdprops/bp" },
+	// 烟花动画
+	Spine_PROP_YH: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hdprops/yh" },
+	// 蛋糕动画
+	Spine_PROP_DG: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hdprops/dangao" },
+	// 彩带动画
+	Spine_PROP_CD: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hdprops/caidai" },
+	// 拖鞋动画
+	Spine_PROP_TX: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hdprops/tuoxie" },
+
+    // 牌型动画
+    Spine_Hong_Shi: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hongshi/hongshi" },
+    Spine_MAN_TIAN_XING: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hongshi/mtx" },
+    Spine_ZHA_DAN: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hongshi/zhadan" },
+    Spine_MING_CI: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hongshi/mingci" },
+    Picture_DAN_LONG: { bundle: GamePackage.GAME_REMOTE, path: "image/paixing/danlong/spriteFrame" },
+    Picture_LIANG_PAI: { bundle: GamePackage.GAME_REMOTE, path: "image/paixing/liangpai/spriteFrame" },
+	Picture_MULTIPLE_TIMES_X2: { bundle: GamePackage.GAME_REMOTE, path: "image/room/1x2/spriteFrame" },
+	Picture_MULTIPLE_TIMES_X4: { bundle: GamePackage.GAME_REMOTE, path: "image/room/1x4/spriteFrame" },
+	Picture_SURRENDER: { bundle: GamePackage.GAME_REMOTE, path: "image/paixing/touxiang2/spriteFrame" },
+	Picture_PaiXing_ChanPai: { bundle: GamePackage.GAME_REMOTE, path: "image/paixing/chanPai/spriteFrame" },
+	
+    // 名次动画
+    Spine_Ming_Ci: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/hongshi/mingci" },	
+	// 排名动画
+    Spine_RankAnim: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/rank/" },
+	// 烧牌火动画
+    Spine_CardFireAnim: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/shaopai" },
+	// 灭火动画
+    Spine_OutFireAnim: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/poshui" },
+
+	Spine_Emoji: { bundle: GamePackage.GAME_REMOTE, path: "spineAni/emoji/emoji" },
+
+}
+
+export const GJUIConfig = {
+	// [GJUIID.GameSettingPrefab]: { layer: inf_LayerType.PopUp, prefab: GJRes.Prefab_GameSetting.path, bundle: GJRes.Prefab_GameSetting.bundle },
+	[GJUIID.GameRulePrefab]: { layer: inf_LayerType.PopUp, prefab: GJRes.Prefab_GameRule.path, bundle: GJRes.Prefab_GameRule.bundle },
+	[GJUIID.GameUserInfoPrefab]: { layer: inf_LayerType.PopUp, prefab: GJRes.Prefab_GameUserInfo.path, bundle: GJRes.Prefab_GameUserInfo.bundle },
+	[GJUIID.GameOverRoundPrefab]: { layer: inf_LayerType.PopUp, prefab: GJRes.Prefab_GameOverRound.path, bundle: GJRes.Prefab_GameOverRound.bundle },
+	// [GJUIID.GameBottomCardPrefab]: { layer: inf_LayerType.PopUp, prefab: GJRes.Prefab_GameBaseCard.path, bundle: GJRes.Prefab_GameBaseCard.bundle },
+	[GJUIID.GameCardRulePrefab]: { layer: inf_LayerType.UI, prefab: GJRes.Prefab_GameCardRule.path, bundle: GJRes.Prefab_GameCardRule.bundle },
+}

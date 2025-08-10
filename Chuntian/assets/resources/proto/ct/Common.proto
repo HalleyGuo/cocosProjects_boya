@@ -1,0 +1,33 @@
+package Common;
+
+//打牌信息
+message PlayInfo {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	repeated int32 cards  = 3;
+	optional int32 type = 4;
+	optional int32 extId = 5;
+	optional int32 errCode = 6;
+	optional bool isNew = 7;
+	repeated int32 extraData = 8;
+}
+
+//
+message GameRound {
+	repeated int32 users = 1;
+	optional int32 opcode = 2;
+	optional int32 countdown = 3;
+	optional PlayInfo lastPlay = 4;
+	optional PlayInfo lastRecord = 5;
+}
+
+message ShareInfo {
+	optional int32 uid = 1;
+	optional int32 shareType = 2;
+	optional string shareParam = 3;
+}
+
+message RoomCfg {
+	optional int32 level = 1;
+	optional int32 baseChip = 2;	
+}

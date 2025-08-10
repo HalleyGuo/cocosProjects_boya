@@ -1,0 +1,19 @@
+{
+  "ver": "1.1.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "aea17eae-578e-4ead-88f9-5eb7dfa1f251",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "compressionType": {
+      "wechatgame": "subpackage"
+    },
+    "isRemoteBundle": {
+      "web-desktop": true,
+      "wechatgame": false
+    },
+    "isBundle": true,
+    "priority": 6
+  }
+}

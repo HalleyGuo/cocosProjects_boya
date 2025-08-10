@@ -1,0 +1,104 @@
+import "gj/Common.proto";
+package Game;
+
+//发牌消息
+message DealCardInfo {
+	optional int32 uid = 1;
+	repeated int32 cards = 2;
+	optional int32 count = 3;
+}
+
+//发牌消息组，所有人的发牌消息
+message DealCards {
+	repeated DealCardInfo dealCards = 1;
+}
+
+//买牌结果组，所有人的买牌信息
+message BuyCardResult {
+	repeated Common.BuyCardInfo buyCards = 1;
+}
+
+//叫保信息
+message ChooseGuardCard {
+	optional int32 uid = 1;				//用户ID
+	repeated int32 cards = 2;	//3張以上的牌組
+	optional int32 countdown = 3;
+}
+
+//保牌选择请求
+message GuardCardInfo {
+	optional int32 uid = 1;		 		//用户ID
+	optional int32 card = 2;	//用户选择的保牌
+	optional int32 errCode = 3;
+}
+
+//明暗保选择结果
+message GuardTypeInfo {
+	optional int32 opcode = 1;
+	optional int32 guard = 2; //明保的保子id
+}
+
+//显示造反类型
+message RebelTypeInfo {
+	repeated int32 rebels = 1; //反贼id数组
+	optional int32 guard = 2;  //保子id,2个人造反，势力全明
+}
+
+//打牌开始信息
+message PlayStart{
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	optional bool isNew = 3;
+	optional int32 countdown = 4;
+}
+
+//房间状态信息
+message RoomState {
+	optional int32 state = 1;
+}
+
+//用户游戏结果信息
+message UserResult
+{
+	optional int32 uid = 1;
+	optional int32 seatId = 2;
+	optional int32 money = 3;
+	optional int32 turnMoney = 4;
+	optional int32 exp = 5;
+	optional int32 rank = 6;
+	repeated int32 leftCards = 7;//剩下的手牌
+	optional int32 score = 8;
+	optional int32 winType = 9;
+	optional bool tuoGuanPunish = 10;
+}
+
+//游戏结果信息，包含所有用户结果信息
+message GameResult 
+{
+	repeated UserResult results = 1;
+	repeated Common.MultipleInfo multiples = 2;
+	repeated Common.MenInfo menList = 3;
+	optional int32 king = 4;
+	optional int32 guard = 5;
+}
+
+
+//登基信息
+message AscendInfo {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	repeated int32 opdata = 3;
+	optional int32 next = 4;
+	optional int32 errCode = 5;
+}
+
+message RankInfo {
+	optional int32 uid = 1;
+	optional int32 rank = 2;
+}
+
+//牌力信息
+message PokerPowerInfo {
+	optional int32 uid = 1;
+	optional int32 pokerPower = 2;
+}

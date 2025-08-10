@@ -1,0 +1,82 @@
+package Common;
+
+//闷人信息
+message MenInfo
+{
+	optional int32 fromUid = 1;
+	optional int32 toUid = 2;
+	optional int32 rank = 3;
+}
+
+//排名信息
+message RankInfo
+{
+	optional int32 uid = 1;
+	optional int32 rank = 2;
+}
+
+//玩家
+message UserInfo
+{
+	optional int32 seatId = 1;//座位号
+	optional int64 userId = 2;//userId
+	optional string strUserInfo = 3;
+	optional int32 isReady = 4;//是否准备(0，1)
+	optional int32 isAi = 5;//是否托管(0，1)
+	optional int64 money = 6;//钱
+	repeated int32 cards = 7;//原始手牌
+	optional int32 cardCount = 8;
+	optional int32 rank = 9;
+	optional bool isMen = 10;
+	optional int32 playStat = 11;
+}
+
+//买牌信息
+message BuyCardInfo {
+	optional int32 buyUid = 1;
+	optional int32 sellUid = 2;
+	optional int32 sellCard = 3;
+	optional int32 moneyCard = 4;
+	optional int32 cardValue = 5;
+	optional int32 errCode = 6;
+}
+
+message RoomCfg {
+	optional int32 level = 1;
+	optional int32 baseChip = 2;
+	optional int32 bombFlag = 3;	
+}
+
+//房间信息
+message RoomInfo {
+	optional int32 roomStat = 1;
+	optional RoomCfg roomCfg = 2;
+	optional UserInfo user = 3;
+	repeated UserInfo others = 4;
+	repeated BuyCardInfo buyCards = 5;
+	optional int32 king = 6;
+	optional int32 guard = 7;
+	optional int32 guardType = 8;
+	optional int32 guardCard = 9;
+	optional PlayInfo last = 10;
+	repeated PlayInfo current = 11;
+	repeated MenInfo menList = 12;
+	repeated MultipleInfo multiples = 13;
+	repeated int32 rebels = 14;
+}
+
+//打牌信息
+message PlayInfo {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	repeated int32 opdata = 3;
+	repeated int32 extraData = 4;
+	optional int32 countdown = 5;
+	optional bool isNew = 6;
+	optional int32 errCode = 7;
+}
+
+message MultipleInfo {
+	optional int32 type = 1;
+	optional int64 multiple = 2;
+}

@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.25",
+  "importer": "image",
+  "imported": true,
+  "uuid": "9ee5c263-d1c6-4949-9e2d-5cf41af300ab",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "9ee5c263-d1c6-4949-9e2d-5cf41af300ab@6c48a",
+      "displayName": "bankruptBg",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "9ee5c263-d1c6-4949-9e2d-5cf41af300ab",
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "9ee5c263-d1c6-4949-9e2d-5cf41af300ab@f9941",
+      "displayName": "bankruptBg",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": -8,
+        "offsetY": -12.5,
+        "trimX": 23,
+        "trimY": 97,
+        "width": 1218,
+        "height": 551,
+        "rawWidth": 1280,
+        "rawHeight": 720,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "9ee5c263-d1c6-4949-9e2d-5cf41af300ab@6c48a",
+        "atlasUuid": "",
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -609,
+            -275.5,
+            0,
+            609,
+            -275.5,
+            0,
+            -609,
+            275.5,
+            0,
+            609,
+            275.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            23,
+            623,
+            1241,
+            623,
+            23,
+            72,
+            1241,
+            72
+          ],
+          "nuv": [
+            0.01796875,
+            0.1,
+            0.96953125,
+            0.1,
+            0.01796875,
+            0.8652777777777778,
+            0.96953125,
+            0.8652777777777778
+          ],
+          "minPos": [
+            -609,
+            -275.5,
+            0
+          ],
+          "maxPos": [
+            609,
+            275.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.11",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "hasAlpha": true,
+    "type": "sprite-frame",
+    "redirect": "9ee5c263-d1c6-4949-9e2d-5cf41af300ab@f9941",
+    "fixAlphaTransparencyArtifacts": false
+  }
+}

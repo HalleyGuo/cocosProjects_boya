@@ -1,0 +1,24 @@
+{
+  "common": {
+    "server": "https://dfqppic.266.com/dfqp/wechatgame/chunTianPuKe/2007",
+    "outputName": "wechatgame",
+    "experimentalEraseModules": false,
+    "debug": false,
+    "useBuiltinServer": false,
+    "sourceMaps": true,
+    "name": "JinanGouJi",
+    "md5Cache": false
+  },
+  "options": {
+    "wechatgame": {
+      "startSceneAssetBundle": false,
+      "orientation": "portrait",
+      "appid": "wx7d1e13e9894d7c9c",
+      "buildOpenDataContextTemplate": true,
+      "separateEngine": false,
+      "wasm": "wasm",
+      "enabelWebGL2": "off",
+      "__version__": "1.0.2"
+    }
+  }
+}

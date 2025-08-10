@@ -1,0 +1,41 @@
+
+flag.png
+size: 1846,395
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+4
+  rotate: true
+  xy: 1688, 125
+  size: 270, 158
+  orig: 270, 158
+  offset: 0, 0
+  index: -1
+q0001
+  rotate: false
+  xy: 0, 0
+  size: 420, 395
+  orig: 420, 395
+  offset: 0, 0
+  index: -1
+q0002
+  rotate: false
+  xy: 422, 0
+  size: 420, 395
+  orig: 420, 395
+  offset: 0, 0
+  index: -1
+q0004
+  rotate: false
+  xy: 844, 0
+  size: 420, 395
+  orig: 420, 395
+  offset: 0, 0
+  index: -1
+q0006
+  rotate: false
+  xy: 1266, 0
+  size: 420, 395
+  orig: 420, 395
+  offset: 0, 0
+  index: -1

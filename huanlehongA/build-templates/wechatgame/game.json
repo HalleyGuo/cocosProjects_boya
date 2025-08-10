@@ -1,0 +1,70 @@
+{
+    "deviceOrientation": "landscape",
+    "resizable": true,
+    "displayMode": "desktop",
+    "openDataContext": "openDataContext",
+    "networkTimeout": {
+        "request": 5000,
+        "connectSocket": 5000,
+        "uploadFile": 5000,
+        "downloadFile": 500000
+    },
+    "subpackages": [
+        {
+          "name": "activity",
+          "root": "subpackages/activity/"
+        },
+        {
+            "name": "audio_common",
+            "root": "subpackages/audio_common/"
+        },
+        {
+            "name": "base",
+            "root": "subpackages/base/"
+        },
+        {
+          "name": "game",
+            "root": "subpackages/game/"
+        },
+        {
+            "name": "hall",
+            "root": "subpackages/hall/"
+        },
+        {
+            "name": "internal",
+            "root": "subpackages/internal/"
+        },
+        {
+            "name": "login",
+            "root": "subpackages/login/"
+        },
+        {
+            "name": "main",
+            "root": "subpackages/main/"
+        },
+        {
+            "name": "match",
+            "root": "subpackages/match/"
+        },
+        {
+            "name": "private",
+            "root": "subpackages/private/"
+        },
+        {
+            "name": "resources",
+            "root": "subpackages/resources/"
+        },
+        {
+            "name": "subGame_ddz",
+            "root": "subpackages/subGame_ddz/"
+        }
+    ],
+    "modifyFriendInteractiveStorageTemplates": [
+      {
+        "key": "1",
+        "action": "点赞",
+        "object": ""
+      }
+    ]
+  }
+  

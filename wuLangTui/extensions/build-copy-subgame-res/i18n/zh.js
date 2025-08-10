@@ -1,0 +1,1 @@
+module.exports={selectTestOption1:"选项 （1）",selectTestOption2:"选项 （2）"};

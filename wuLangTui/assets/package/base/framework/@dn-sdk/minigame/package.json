@@ -1,0 +1,14 @@
+{
+  "name": "@dn-sdk/minigame",
+  "version": "1.5.3",
+  "description": "",
+  "main": "js/index.js",
+  "module": "js/index.mjs.js",
+  "types": "js/index.d.ts",
+  "type": "module",
+  "files": [
+    "js"
+  ],
+  "keywords": [],
+  "license": "ISC"
+}

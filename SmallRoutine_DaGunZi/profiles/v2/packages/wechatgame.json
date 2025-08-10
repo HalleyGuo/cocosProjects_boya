@@ -1,0 +1,11 @@
+{
+  "options": {
+    "wechatgame": {
+      "appid": "wxd583f39e38cd1083",
+      "remoteServerAddress": "https://dfqppic.266.com/dfqp/pic/miniprogram"
+    }
+  },
+  "common": {
+    "md5Cache": true
+  }
+}

@@ -1,0 +1,104 @@
+
+shunzi.png
+size: 235,138
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+SZ_cat_l
+  rotate: false
+  xy: 153, 55
+  size: 58, 81
+  orig: 58, 81
+  offset: 0, 0
+  index: -1
+SZ_cat_l_eye_l
+  rotate: true
+  xy: 189, 20
+  size: 13, 9
+  orig: 13, 9
+  offset: 0, 0
+  index: -1
+SZ_cat_l_eye_r
+  rotate: false
+  xy: 191, 45
+  size: 13, 8
+  orig: 13, 8
+  offset: 0, 0
+  index: -1
+SZ_cat_l_weiba
+  rotate: true
+  xy: 213, 12
+  size: 48, 17
+  orig: 48, 17
+  offset: 0, 0
+  index: -1
+SZ_cat_l_zui
+  rotate: true
+  xy: 213, 62
+  size: 40, 19
+  orig: 40, 27
+  offset: 0, 8
+  index: -1
+SZ_cat_r
+  rotate: true
+  xy: 2, 2
+  size: 57, 91
+  orig: 57, 91
+  offset: 0, 0
+  index: -1
+SZ_cat_r_eye_l
+  rotate: true
+  xy: 191, 35
+  size: 8, 12
+  orig: 8, 12
+  offset: 0, 0
+  index: -1
+SZ_cat_r_eye_r
+  rotate: false
+  xy: 189, 9
+  size: 11, 9
+  orig: 11, 9
+  offset: 0, 0
+  index: -1
+SZ_cat_r_ling
+  rotate: false
+  xy: 173, 19
+  size: 14, 14
+  orig: 14, 14
+  offset: 0, 0
+  index: -1
+SZ_cat_r_weiba
+  rotate: false
+  xy: 95, 5
+  size: 28, 54
+  orig: 28, 54
+  offset: 0, 0
+  index: -1
+SZ_cat_r_zui
+  rotate: true
+  xy: 213, 104
+  size: 32, 20
+  orig: 32, 20
+  offset: 0, 0
+  index: -1
+SZ_text
+  rotate: false
+  xy: 2, 61
+  size: 149, 75
+  orig: 153, 78
+  offset: 2, 2
+  index: -1
+SZ_xin
+  rotate: false
+  xy: 173, 35
+  size: 16, 18
+  orig: 16, 18
+  offset: 0, 0
+  index: -1
+light_00000
+  rotate: false
+  xy: 125, 7
+  size: 46, 46
+  orig: 54, 54
+  offset: 3, 4
+  index: -1

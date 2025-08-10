@@ -1,0 +1,8 @@
+{
+    "editor.snippetSuggestions": "bottom",
+    "debug.javascript.unmapMissingSources": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit",
+        "source.organizeImports": "explicit"
+    },
+}

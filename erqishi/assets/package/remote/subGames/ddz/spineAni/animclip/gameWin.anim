@@ -1,0 +1,229 @@
+[
+  {
+    "__type__": "cc.AnimationClip",
+    "_name": "gameWin",
+    "_objFlags": 0,
+    "_native": "",
+    "sample": 60,
+    "speed": 0.5,
+    "wrapMode": 1,
+    "enableTrsBlending": false,
+    "_duration": 0.5666666666666667,
+    "_hash": 500763545,
+    "_tracks": [
+      {
+        "__id__": 1
+      }
+    ],
+    "_exoticAnimation": null,
+    "_events": []
+  },
+  {
+    "__type__": "cc.animation.ObjectTrack",
+    "_binding": {
+      "__type__": "cc.animation.TrackBinding",
+      "path": {
+        "__id__": 2
+      }
+    },
+    "_channel": {
+      "__id__": 4
+    }
+  },
+  {
+    "__type__": "cc.animation.TrackPath",
+    "_paths": [
+      {
+        "__id__": 3
+      },
+      "spriteFrame"
+    ]
+  },
+  {
+    "__type__": "cc.animation.ComponentPath",
+    "component": "cc.Sprite"
+  },
+  {
+    "__type__": "cc.animation.Channel",
+    "_curve": {
+      "__id__": 5
+    }
+  },
+  {
+    "__type__": "cc.ObjectCurve",
+    "_times": [
+      0,
+      0.016666666666666666,
+      0.03333333333333333,
+      0.05,
+      0.06666666666666667,
+      0.08333333333333333,
+      0.1,
+      0.11666666666666667,
+      0.13333333333333333,
+      0.15,
+      0.16666666666666666,
+      0.18333333333333332,
+      0.2,
+      0.21666666666666667,
+      0.23333333333333334,
+      0.25,
+      0.26666666666666666,
+      0.2833333333333333,
+      0.3,
+      0.31666666666666665,
+      0.3333333333333333,
+      0.35,
+      0.36666666666666664,
+      0.38333333333333336,
+      0.4,
+      0.4166666666666667,
+      0.43333333333333335,
+      0.45,
+      0.4666666666666667,
+      0.48333333333333334,
+      0.5,
+      0.5166666666666667,
+      0.5333333333333333,
+      0.55
+    ],
+    "_values": [
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@01ddb",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@76e19",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@f9606",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@726d4",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@b2dc1",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@53e68",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@2d340",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@790ab",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@23048",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@cc4be",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@2ab4f",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@aecb4",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@6f6fb",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@054c2",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@ec9d0",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@dfeeb",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@c640c",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@506a7",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@2ea10",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@bfb9b",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@21e07",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@5271a",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@bc5b2",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@32a9d",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@32e3f",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@e6ede",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@df0d2",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@9a559",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@71ef2",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@476f9",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@654a3",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@405a8",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@ee975",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "539c39fe-2d37-4038-b4d1-b7d97bbb9352@2e9bc",
+        "__expectedType__": "cc.SpriteFrame"
+      }
+    ]
+  }
+]

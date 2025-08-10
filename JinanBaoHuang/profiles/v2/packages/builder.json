@@ -1,0 +1,93 @@
+{
+  "log": {
+    "level": 4
+  },
+  "common": {
+    "polyfills": {
+      "asyncFunctions": true
+    },
+    "buildPath": "project://build",
+    "outputName": "wechatgame_dev",
+    "mainBundleCompressionType": "subpackage",
+    "platform": "wechatgame",
+    "mainBundleIsRemote": false,
+    "replaceSplashScreen": true,
+    "server": "https://dfqppic.266.com/dfqp/wechatgame/jinanbaohuang/2034",
+    "sourceMaps": false,
+    "useBuiltinServer": false,
+    "debug": false,
+    "name": "JinanBaoHuang",
+    "md5Cache": false
+  },
+  "BuildTaskManager": {
+    "taskMap": {
+      "1692171278514": {
+        "type": "build",
+        "id": "1692171278514",
+        "progress": 1,
+        "state": "success",
+        "stage": "build",
+        "message": "2025-4-8 09:50:09 Build success in 87426 ms!",
+        "options": {
+          "name": "JinanBaoHuang",
+          "platform": "wechatgame",
+          "buildPath": "project://build",
+          "debug": false,
+          "md5Cache": false,
+          "skipCompressTexture": false,
+          "sourceMaps": false,
+          "polyfills": {
+            "asyncFunctions": false
+          },
+          "experimentalEraseModules": false,
+          "useBuiltinServer": false,
+          "mainBundleIsRemote": false,
+          "mainBundleCompressionType": "subpackage",
+          "replaceSplashScreen": true,
+          "startScene": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+          "outputName": "wechatgame_dev",
+          "scenes": [
+            {
+              "url": "db://assets/scenes/main/mainScene.scene",
+              "uuid": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+              "inBundle": false
+            },
+            {
+              "url": "db://assets/scenes/run/runScene.scene",
+              "uuid": "8b2976db-098d-4f5e-8aa3-97c5278edb4f",
+              "inBundle": false
+            }
+          ],
+          "web-desktop": [],
+          "packages": {
+            "cocos-service": {
+              "configID": "ca3d8a",
+              "services": [],
+              "__version__": "3.0.4"
+            },
+            "wechatgame": {
+              "startSceneAssetBundle": false,
+              "orientation": "portrait",
+              "appid": "wx13ca70bf7c0225a0",
+              "buildOpenDataContextTemplate": true,
+              "separateEngine": false,
+              "wasm": "wasm",
+              "enabelWebGL2": "off",
+              "__version__": "1.0.2"
+            },
+            "build-copy-subgame-res": {
+              "needCopy": "fal",
+              "selectGame": "gejiumj",
+              "__version__": "1.0.0"
+            }
+          },
+          "__version__": "1.3.3",
+          "wechatgame": [],
+          "server": "https://dfqppic.266.com/dfqp/wechatgame/jinanbaohuang/2034"
+        },
+        "time": "2025-4-8 09:48",
+        "dirty": false
+      }
+    }
+  }
+}

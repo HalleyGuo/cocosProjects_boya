@@ -1,0 +1,172 @@
+import "gj/Common.proto";
+package Game;
+
+message LoginRequest {
+	optional int32 uid = 1;
+	optional Common.RoomInfo roomInfo = 2;
+	optional int32 errCode = 3;
+}
+
+message CommonRequest {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	optional int32 errCode = 3;
+}
+
+message UserState {
+	optional int32 uid = 1;
+	optional int32 state = 2;	
+	optional bool flag = 3;
+}
+
+message StateList {
+	repeated UserState states = 1;
+}
+
+message SitDownRequest {
+	optional int32 uid = 1;
+	optional int32 seat = 2;
+	optional int32 swUid = 3;
+	optional int32 swSeat = 4;
+	optional int32 errCode = 5;
+}
+
+message DealCards {
+	repeated DealCardInfo dealCards = 1;
+}
+
+message DealCardInfo {
+	optional int32 uid = 1;
+	repeated int32 cards = 2;
+	optional int32 count = 3;
+}
+
+message OpUsers {
+	repeated int32 users = 1;
+	optional int32 countdown = 2;
+}
+
+message RevoRequest {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	optional int32 errCode = 3;
+	optional int32 isReplay = 4;
+}
+
+message RevoResult {
+	optional int32 revoUid = 1;
+	optional int32 oppoUid = 2;
+	optional int32 winner = 3;
+	optional int32 rank = 4;
+}
+
+message BuyCardResult {
+	repeated Common.BuyCardInfo buyCards = 1;
+}
+
+message PlayStart
+{
+	optional int32 uid = 1;
+	optional QshInfo qshInfo = 2;
+	optional int32 type = 3;
+}
+
+message QshInfo
+{
+	optional bool flag = 1;
+	repeated Common.PayCardInfo payCards = 2; 
+}
+
+message OpUser {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	optional bool isNew = 3;
+	optional int32 countdown = 4;
+	optional int32 dianUid = 5;
+}
+
+message RoomState {
+	optional int32 state = 1;
+	optional bool flag = 2;
+}
+
+message GameResult 
+{
+	repeated UserResult results = 1;
+	repeated GameMultiple multiples = 2;
+}
+
+message GameMultiple
+{
+	optional int32 id = 1;
+	optional int32 multiple = 2;
+}
+
+message UserResult
+{
+	optional int32 uid = 1;
+	optional int32 seatId = 2;
+	optional int32 money = 3;
+	optional int32 turnMoney = 4;
+	optional int32 winTotal = 5;
+	optional int32 exp = 6;
+	optional int32 rank = 7;
+	optional int32 dianScore = 8;
+	optional int32 menScore = 9;
+	optional int32 shaoScore = 10;
+	optional int32 laScore = 11;
+	optional int32 teamScore = 12;
+	optional int32 winAdd = 13;
+	optional int32 winType = 14;
+	repeated int32 leftCards = 15;
+	optional bool tuoGuanPunish = 16;
+}
+
+message RtnTributeStart {
+	repeated int32 users = 1;
+	optional RtnTributeInfo info = 2;
+	optional int32 countdown = 3;
+}
+
+message RtnTributeInfo {
+	optional int32 uid = 1;
+	optional int32 num = 2;
+	repeated int32 cards = 3;
+	repeated Common.PayCardInfo rtnCards = 4;
+	optional int32 errCode = 5;
+}
+
+message PayTributeResult {
+	repeated Common.PayCardInfo payCards = 1;
+}
+
+message ShaoResult {
+	optional int32 fromUid = 1;
+	optional int32 toUid = 2;
+	optional int32 state = 3;
+	optional int32 otherUid = 4;
+}
+
+message MenResult {
+	optional int32 fromUid = 1;
+	optional int32 toUid = 2;
+	optional int32 rank = 3;
+}
+
+message AntiTributeResult {
+	repeated AntiTributeInfo antiTributes = 1;
+}
+
+message AntiTributeInfo {
+	optional int32 uid = 1;
+	optional int32 type = 2;
+	repeated int32 cards = 3;
+	optional int32 helpId = 4;
+}
+
+message ShaoRequest {
+	optional int32 uid = 1;
+	optional int32 opcode = 2;
+	optional int32 errCode = 3;
+	optional int32 shaoId = 4;
+}

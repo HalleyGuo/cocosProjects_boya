@@ -1,0 +1,15 @@
+/**
+ * Name = <%Name%>
+ * URL = <%URL%>
+ * Time = <%DateTime%>
+ * Author = <%Author%>
+ *
+ */
+ 
+export class <%Name%> {
+    
+    /** 实例化 */
+    constructor() {
+
+    };
+}

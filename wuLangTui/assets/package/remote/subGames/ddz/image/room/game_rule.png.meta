@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.25",
+  "importer": "image",
+  "imported": true,
+  "uuid": "e3ba4ec5-c46c-4e77-8ba1-dcd4f9df1b5a",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "e3ba4ec5-c46c-4e77-8ba1-dcd4f9df1b5a@6c48a",
+      "displayName": "game_rule",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "e3ba4ec5-c46c-4e77-8ba1-dcd4f9df1b5a",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "e3ba4ec5-c46c-4e77-8ba1-dcd4f9df1b5a@f9941",
+      "displayName": "game_rule",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": -2.5,
+        "offsetY": 3,
+        "trimX": 12,
+        "trimY": 1,
+        "width": 422,
+        "height": 1989,
+        "rawWidth": 451,
+        "rawHeight": 1997,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -211,
+            -994.5,
+            0,
+            211,
+            -994.5,
+            0,
+            -211,
+            994.5,
+            0,
+            211,
+            994.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            12,
+            1996,
+            434,
+            1996,
+            12,
+            7,
+            434,
+            7
+          ],
+          "nuv": [
+            0.026607538802660754,
+            0.0035052578868302454,
+            0.9623059866962306,
+            0.0035052578868302454,
+            0.026607538802660754,
+            0.99949924887331,
+            0.9623059866962306,
+            0.99949924887331
+          ],
+          "minPos": [
+            -211,
+            -994.5,
+            0
+          ],
+          "maxPos": [
+            211,
+            994.5,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "e3ba4ec5-c46c-4e77-8ba1-dcd4f9df1b5a@6c48a",
+        "atlasUuid": ""
+      },
+      "ver": "1.0.11",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "e3ba4ec5-c46c-4e77-8ba1-dcd4f9df1b5a@f9941"
+  }
+}

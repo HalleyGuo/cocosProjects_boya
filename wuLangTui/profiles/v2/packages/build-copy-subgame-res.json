@@ -1,0 +1,9 @@
+{
+  "options": {
+    "wechatgame": {
+      "needCopy": "fal",
+      "selectGame": "fxjmj",
+      "__version__": "1.0.0"
+    }
+  }
+}

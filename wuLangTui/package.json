@@ -1,0 +1,14 @@
+{
+  "creator": {
+    "version": "3.6.2"
+  },
+  "dependencies": {
+    "crypto-ts": "^1.0.2"
+  },
+  "name": "dlhw",
+  "uuid": "3de9f3eb-60fc-4d9e-8c9b-c47cc7406165",
+  "version": "3.6.2",
+  "devDependencies": {
+    "mocha": "^10.5.1"
+  }
+}

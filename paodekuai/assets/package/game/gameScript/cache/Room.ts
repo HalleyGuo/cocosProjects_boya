@@ -1,0 +1,330 @@
+/**
+ * Name = Room
+ * URL = db://assets/package/game/cache/Room.ts
+ * Time = Mon Jul 24 2023 19:18:24 GMT+0800 (中国标准时间)
+ * Author = xueya
+ * 游戏房间缓存
+ */
+import { ClientInfo } from '../../../../config/ClientInfo';
+import { Utils } from '../../../../utils/Utils';
+import { Desk } from '../../../base/cache/Desk';
+import { GCache } from '../../../base/cache/GCache';
+import { AppEvent } from '../../../base/config/AppEvent';
+import { EventManager } from '../../../base/framework/manager/EventManager';
+import { GameEvent } from '../common/GameEvent';
+import { Common } from '../common/idl/Common';
+import { BankerMgr } from "./BankerMgr";
+import { PlayerMgr } from "./PlayerMgr";
+import { RoomMgr } from "./RoomMgr";
+
+export interface in_RoomLevelChange {
+	level?: number | null//目标场次level
+	flag?: number | null//降级=-1   升级=1
+	exp?: number | null//经验值，目前不送经验
+	msg?: number | null//信息
+	baseChip?: number | null//目标场次的底注
+	dis?: number | null//flag==-1时表示持有银币与原场次银币的差额   flag==1时暂时为0
+}
+
+export class Room extends Desk {
+	private turnMe:boolean = false;
+	private isReconnect:boolean = false;
+	// 升降场信息
+	private _roomLevelChange:in_RoomLevelChange = null;
+	private _curLevel: number = 0;//当前场次
+
+	//超时配置
+	private _timeOutConfig = {};
+
+	//进贡数目
+	private _tributeCount = 0;
+
+	//联邦分
+	private _UnionScore = 0;
+	//当前操作方uid
+	private _curOptUid = 0;
+	//是否存在中途换人
+	private _isChangePlayer = false;
+
+	//实例化
+	constructor() {
+		super("Room")
+	};
+	// fixLaizi: IFixLaizi;
+	// RoomMgr.getInstance()
+	bankerMgr?:BankerMgr = BankerMgr.getInstance();
+
+	// /** set 进贡数目 */
+	// set tritbuteCount(param: number) {
+	// 	param = Utils.number_valueOf(param)
+	// 	this._tributeCount = param
+	// }
+	// /** get 进贡数目 */
+	// get tritbuteCount() {
+	// 	return this._tributeCount
+	// }
+
+	// get unionScore() {
+	// 	return this._UnionScore;
+	// }
+
+	// set unionScore(score) {
+	// 	this._UnionScore = score;
+	// }
+	/** set 当前操作方uid */
+    setCurOptUid(uid: number) {
+		this._curOptUid = uid
+	}
+	/** get 当前操作方uid */
+    getCurOptUid() {
+		return this._curOptUid
+	}
+
+	/** set 中途换人 */
+    setIsChangePlayer(state: boolean) {
+        this._isChangePlayer = state || false;
+    }
+    /** get 中途换人 */
+    getIsChangePlayer(): boolean {
+        return this._isChangePlayer
+    }
+
+	public enterRoomUpdate(resp: Common.LoginInfo) :void{
+		RoomMgr.getInstance().updateRoomInfo(resp);
+		PlayerMgr.getInstance().setPlayerList([resp.user]);
+		PlayerMgr.getInstance().addPlayerList(resp?.others);
+		PlayerMgr.getInstance().getMyPlayerInfo();
+	}
+	
+	public reconnectionRoomUpdate(resp) :void{
+		// if(resp != null && resp.players != null){
+		// 	resp.players.forEach(player =>{
+		// 		player.isReady = 1; // 重连成功，修改为已准备
+		// 	})	
+		// }
+		
+		RoomMgr.getInstance().updateRoomInfo(resp);
+		PlayerMgr.getInstance().setPlayerList(resp?.players);
+		PlayerMgr.getInstance().addPlayerList(resp.roomInfo.user);
+		RoomMgr.getInstance().timePass = resp.timePass;
+
+		let myPlayerInfo = PlayerMgr.getInstance().getMyPlayerInfo();
+		if(Utils.isNotNull(myPlayerInfo)) {
+            let opExtend = null //JSON.parse(myPlayerInfo.opExtend);
+            if (Utils.isNotNull(opExtend)) {
+                if (!Utils.table_isEmpty(opExtend["paoCardTBytes"])) {
+                    RoomMgr.getInstance().updatePaoCards(opExtend["paoCardTBytes"]);
+                }
+            }
+        }
+
+        this.isReconnect = true;
+		if(resp.operation){
+			// this.userOperation(resp.operation);
+			EventManager.dispatch(GameEvent.VIEW_USER_OPERATION,resp.operation);
+		}else{
+			this.turnMe = false;
+		}
+		if(resp.settleItems){
+			// resp.settleItems.forEach((item:Game.SettleItem) => {
+			// 	SettleMgr.getInstance().onReceiveSettleInfo(item);
+			// });
+		}
+		
+	}
+	
+	// public userOperation(resp:Game.Operation) : void {
+	// 	OperationMgr.getInstance().updateMyselfOpration(resp);
+	// 	this.turnMe = true;
+	// }
+	
+	public gameOverResult() : void {
+        PlayerMgr.getInstance().resetPlayerStatus();
+        // RoomMgr.getInstance().resetPaoCards();
+		// this.setRoomChangeLevelInfo({})
+	}
+
+	/**更新当前记录的游戏场次 */
+	public updateLastIntoRoomData(respData){
+		this.setRoomChangeLevelInfo(respData)
+		// 记录当前的场次id
+		let info = GCache.SelectGame.getCurRoomInfo()
+		if(info){
+			this._curLevel = info.level; // 进入房间时的场次id
+			if(respData && respData["level"] != null){
+				GCache.SelectGame.updateLastIntoRoomData({
+					level: respData["level"],
+				})
+			}
+		}
+	}
+
+	public setRoomChangeLevelInfo(info){
+		this._roomLevelChange = info;
+	}
+
+	public getRoomChangeLevelInfo(){
+		return this._roomLevelChange;
+	}
+
+	/**
+	 * 点击再来一局、开始游戏时校验升降场和资产
+	 * @returns true:可以继续当前场次玩牌；false：不能在当前场次继续玩牌
+	 */
+	public checkLevelValid(){
+		if(GCache.SelectGame.isInMatchRoom() || GCache.SelectGame.isInPrivateRoom()){
+			//比赛私人房忽略资产校验
+			return true;
+		}
+		if(!Utils.table_isEmpty(this._roomLevelChange)){
+			if(this._roomLevelChange.flag == 1){ 
+				// 升级，换桌操作
+				console.log("RoomLogic----checkIsLevelUp", "升级");
+				this._checkLevel();
+				this._jumpUpLevel();
+				return false
+			}else if(this._roomLevelChange.flag == -1){
+				// 降级,调用支付
+				console.log("RoomLogic----checkIsLevelUp", "降级");
+				// 修正数据
+				this._checkLevel();
+				this._showRoomLevelGift(1,this._curLevel || this._roomLevelChange.level)
+				return false
+			}
+		}else{
+			return !this._checkLevelChange();
+		}
+	}
+
+	// 跨多级场次，svr返回的数据异常，客户端修正数据
+	_checkLevel(){
+		let tabId = GCache.SelectGame.getCurRoomInfo()?.tab_id;
+		let roomInfo = GCache.SelectGame.getBestLevelByLevel(ClientInfo.CurrentGameID,tabId,this._roomLevelChange.level)
+		if(roomInfo){
+			let bestLevel = roomInfo.level; // 当前游戏下，最佳场次
+			if(this._roomLevelChange.level != bestLevel){
+				this._updateLevel(bestLevel)
+				this._roomLevelChange.level = bestLevel
+			}
+		}
+	}
+
+	/**升场 */
+	_jumpUpLevel(){
+		// EventManager.dispatch(FXJEvent.NOTIFY_CHANGETABLE_READY,{tag : "up"});
+		this.setRoomChangeLevelInfo({});
+	}
+
+	/**是否需要换桌 */
+	isChangeTable(){
+		if(GCache.BankrupData.isMineBankrupt()){
+			return false; // 破产了
+		}
+		if(!Utils.table_isEmpty(this._roomLevelChange)){
+			if(this._roomLevelChange.flag == 1 || this._roomLevelChange.flag == -1){ 
+				// 升级/降级
+				return true
+			}
+		}else{
+			let info = GCache.SelectGame.getCurRoomInfo();
+			if(info){
+				let level = info.level; // 进入房间时的场次id
+				let roomInfo = GCache.SelectGame.getBestLevelByLevel(ClientInfo.CurrentGameID,info.tab_id,level)
+				if(roomInfo){
+					let bestLevel = roomInfo.level; // 当前游戏下，最佳场次
+					if(level != bestLevel){
+						this._updateLevel(bestLevel)
+					}
+					return level != bestLevel
+				}
+			}
+		}
+	}
+
+	/**更新当前最新的场次信息 */
+	_updateLevel(bestLevel:number){
+		GCache.SelectGame.updateLastIntoRoomData({
+			level: bestLevel,
+		})
+		//通知刷新场次数据
+		EventManager.dispatch(AppEvent.NOTIFY_UPDATE_LEVEL)
+	}
+
+	/**根据当前资产校验是否需要升降场 */
+	_checkLevelChange(){
+		let info = GCache.SelectGame.getCurRoomInfo();
+		if(info){
+			let level = info.level; // 进入房间时的场次id
+			let roomInfo = GCache.SelectGame.getBestLevelByLevel(ClientInfo.CurrentGameID,info.tab_id,level)
+			if(roomInfo){
+				let bestLevel = roomInfo.level; // 当前游戏下，最佳场次
+				if(level < bestLevel){
+					// 需要升场
+					console.log("RoomLogic----_checkLevelChange", "升级");
+					// this._showRoomLevelGift(0,bestLevel)
+					this._updateLevel(bestLevel)
+					this._jumpUpLevel();
+					return true;
+				}else if(level > bestLevel){
+					// 降场
+					console.log("RoomLogic----_checkLevelChange", "降级");
+					this._updateLevel(bestLevel)
+					this._showRoomLevelGift(1,level)
+					return true;
+				}else{
+					// 可以继续当前场次，判断是否破产了
+					if(GCache.BankrupData.isMineBankrupt()){
+						EventManager.dispatch(AppEvent.VIEW_SHOW_BANKRUPT)
+					    return true;
+					}
+					this.setRoomChangeLevelInfo({});
+				}
+			}
+		}
+		return false;
+	}
+
+	/**升降场调用升降场礼包 
+	 * 0: 升场
+	 * 1：降场
+	*/
+	_showRoomLevelGift(_type:number, level: number){
+		let data = GCache.SelectGame.getGameRoomInfoByRoomLevelID(ClientInfo.CurrentGameID,level)
+		let money = GCache.User.getUserMoneyByID(data.base_chip_type)
+		let param = {
+			diff: (money > data.min_money) ? (money - data.min_money) : (data.min_money - money),
+			level: level,
+			type: _type
+		}
+		EventManager.dispatch(AppEvent.NET_RESQ_ROOM_LEVEL_GIFT,param)
+	}
+
+	/**校验当前场次的资产是否足够 */
+	checkCurLevelMoney(){
+		let info = GCache.SelectGame.getCurRoomInfo();
+		if(info){
+			let level = info.level; // 进入房间时的场次id
+			let roomInfo = GCache.SelectGame.getGameRoomInfoByRoomLevelID(ClientInfo.CurrentGameID,level)
+			if(roomInfo){
+				let moneyId = Utils.number_valueOf(roomInfo["base_chip_type"])
+				let minMoney = Utils.number_valueOf(roomInfo["min_money"])
+				let currowMoney = Utils.number_valueOf(GCache.User.getUserMoneyByID(moneyId))
+				if(currowMoney < minMoney){
+					// 当前资产小于入场限制
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** 获取超时配置 */
+	setRoomTimeOutConf(conf) {
+		this._timeOutConfig = Utils.table_verify(conf);
+		return
+	}
+	/** 获取超时配置 */
+	getRoomTimeOutConf() {
+		return Utils.table_verify(this._timeOutConfig)
+	}
+}

@@ -1,0 +1,30 @@
+{
+    "gameCfg":[
+        {
+            "label": "飞小鸡",
+            "value": "fxjmj"
+        },
+        {
+            "label": "个旧麻将",
+            "value": "gejiumj"
+        },
+        {
+            "label": "普洱麻将",
+            "value": "puermj"
+        },
+        {
+            "label": "卡心五",
+            "value": "kxwmj"
+        }
+    ],
+    "removePath":[
+        "assets/package/game/module/settle/image/paixing",
+        "assets/package/gameres/spineAni/px/text",
+        "assets/package/sound/audio_game/chatxiaobo",
+        "assets/package/sound/audio_game/chatxiaoya",
+        "assets/package/sound/audio_game/xiaobo",
+        "assets/package/sound/audio_game/xiaoya",
+        "assets/package/sound/audio_game/px/xiaobo",
+        "assets/package/sound/audio_game/px/xiaoya"
+    ]
+}

@@ -1,0 +1,23 @@
+{
+  "common": {
+    "server": "https://dfqppic.266.com/dfqp/wechatgame/huanlehonga/2013",
+    "outputName": "wechatgame",
+    "experimentalEraseModules": false,
+    "debug": false,
+    "useBuiltinServer": false,
+    "sourceMaps": false,
+    "name": "JinanGouJi"
+  },
+  "options": {
+    "wechatgame": {
+      "startSceneAssetBundle": false,
+      "orientation": "portrait",
+      "appid": "wx04d6a7ad4a907357",
+      "buildOpenDataContextTemplate": true,
+      "separateEngine": false,
+      "wasm": "wasm",
+      "enabelWebGL2": "off",
+      "__version__": "1.0.2"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "log": {
+    "level": 4
+  },
+  "common": {
+    "outputName": "wechatgame",
+    "mainBundleCompressionType": "subpackage",
+    "platform": "wechatgame",
+    "mainBundleIsRemote": false,
+    "replaceSplashScreen": true,
+    "scenes": [
+      {
+        "url": "db://assets/scenes/main/mainScene.scene",
+        "uuid": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab"
+      },
+      {
+        "url": "db://assets/scenes/run/runScene.scene",
+        "uuid": "8b2976db-098d-4f5e-8aa3-97c5278edb4f"
+      }
+    ],
+    "md5Cache": true
+  },
+  "BuildTaskManager": {
+    "taskMap": {
+      "1650940664833": {
+        "type": "build",
+        "id": "1650940664833",
+        "progress": 1,
+        "state": "success",
+        "stage": "build",
+        "message": "2024-5-16 14:45:27 Build success in 191737 ms!",
+        "options": {
+          "name": "DaGunZi",
+          "platform": "wechatgame",
+          "buildPath": "project://build",
+          "debug": false,
+          "md5Cache": true,
+          "sourceMaps": false,
+          "replaceSplashScreen": true,
+          "mainBundleCompressionType": "subpackage",
+          "mainBundleIsRemote": false,
+          "mergeStartScene": false,
+          "experimentalEraseModules": false,
+          "compressTexture": true,
+          "packAutoAtlas": true,
+          "startScene": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+          "scenes": [
+            {
+              "url": "db://assets/scenes/main/mainScene.scene",
+              "uuid": "9ed9fc6c-d0d5-4d8f-ae00-02377001afab",
+              "inBundle": false
+            },
+            {
+              "url": "db://assets/scenes/run/runScene.scene",
+              "uuid": "8b2976db-098d-4f5e-8aa3-97c5278edb4f",
+              "inBundle": false
+            }
+          ],
+          "outputName": "wechatgame",
+          "packages": {
+            "cocos-service": {
+              "configID": "4c88d8",
+              "services": [],
+              "__version__": "3.0.4"
+            },
+            "cocos-build-template": {
+              "enterCocos": "cocos",
+              "remoteAddress": "https://dfqppic.266.com/dfqp/pic/miniprogram",
+              "__version__": "1.0.0"
+            },
+            "wechatgame": {
+              "startSceneAssetBundle": false,
+              "orientation": "landscapeRight",
+              "appid": "wxd583f39e38cd1083",
+              "separateEngine": false,
+              "wasm": "wasm",
+              "enabelWebGL2": "off",
+              "__version__": "1.0.2",
+              "buildOpenDataContextTemplate": "",
+              "remoteServerAddress": "https://dfqppic.266.com/dfqp/pic/miniprogram"
+            }
+          },
+          "__version__": "1.3.1",
+          "server": "https://dfqppic.266.com/dfqp/pic/miniprogram",
+          "skipCompressTexture": false,
+          "polyfills": {
+            "asyncFunctions": false
+          },
+          "useBuiltinServer": false,
+          "wechatgame": []
+        },
+        "time": "2024-5-16 14:42",
+        "dirty": false
+      }
+    }
+  }
+}

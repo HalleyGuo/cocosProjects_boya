@@ -1,0 +1,19 @@
+{
+  "ver": "1.1.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "e49b0bff-6676-40ff-8ba2-4edd9c1d3232",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "compressionType": {
+      "wechatgame": "zip"
+    },
+    "isRemoteBundle": {
+      "wechatgame": true
+    },
+    "priority": 5,
+    "isBundle": true,
+    "bundleName": "game_remote"
+  }
+}

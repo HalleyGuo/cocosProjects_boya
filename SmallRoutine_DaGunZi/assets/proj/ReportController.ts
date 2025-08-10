@@ -1,0 +1,337 @@
+/**
+ * Name = ReportController
+ * URL = db://assets/proj/ReportController.ts
+ * Time = Wed Aug 24 2022 11:45:42 GMT+0800 (中国标准时间)
+ * Author = xueya
+ * Client数据上报控制器
+ */
+
+import { GCache } from "../cache/GCache";
+import { AppEvent } from "../config/AppEvent";
+import { Logger } from "../framework/log/Logger";
+import { EventManager } from "../framework/manager/EventManager";
+import { Utils } from "../framework/Utils";
+import { BaseControll } from "../framework/vc/BaseController";
+import { GlobalCMD } from "./gnet/GlobalCMD";
+import { HttpRequest } from "../framework/network/HttpRequest";
+import { ClientInfo, GameConfig } from "../config/GameConfig";
+import { Platform } from "../platform/Platform";
+import { LocalStorage } from "../framework/LocalStorage";
+import { StoreKey, TXGDActionType } from "../config/GameConstant";
+import { ReportConfig } from "../config/ReportConfig";
+import { inf_ClickReport } from "../framework/InterfaceDefines";
+import { Encrypt } from "../framework/crypto/Encrypto";
+import { Network, NetworkState } from "../framework/network/NetState";
+
+export class ReportController extends BaseControll {
+	private static _instance = null;
+	public static getInstance(): ReportController {
+		if (!this._instance || this._instance == null) {
+			this._instance = new ReportController("ReportController");
+		}
+		return this._instance;
+	}
+	public static init(): ReportController {
+		if (this._instance) {
+			this._instance.clear()
+		}
+		this._instance = null
+		ReportController.getInstance()
+		return
+	}
+
+	/** 一次最多条 */
+	private _maxSize = 5;
+	/** 客户端点击上报队列 */
+	private _tempClientClickList = [];
+	/** 上次提交得时间 毫秒*/
+	private _lastReportTime = 0;
+	/** 上报的时间间隔 毫秒*/
+	private _reportTimeSpance: 30000;
+	/** 实际上报条数 */
+	private _reportRows = 0;
+	/** 可存最大条数 */
+	private _maxRows = 100;
+
+	/**初始化添加事件绑定 */
+	protected onInitModuleEvent(): void {
+		//上报支付订单
+		this.addModelListener(AppEvent.NET_REQ_REPORT_PAY_ORDER, this.reqReportPayOrder);
+		//支付订单上报回调
+		this.addModelListener(AppEvent.NET_FORWARD_REPORT_PAY_ORDER, this.respReportPayOrder);
+		//腾讯广告上报
+		this.addModelListener(AppEvent.NET_REQ_REPORT_TX_GD, this.reqTXGDReport);
+		//客户端点击事件请求
+        this.addModelListener(AppEvent.REPORT_CLIENT_CLICK, this.reqReportClick);
+        //点击事件响应
+        this.addModelListener(AppEvent.REPORT_RESP_CLIENT_CLICK, this.respReportClick);
+	}
+	/** 支付订单上报 */
+	reqReportPayOrder(event, reportOrderData) {
+		Logger.logPay("支付订单上报==>", reportOrderData)
+		let sceneType = GCache.CurrowPaySceneType;
+
+		let body = {
+			order_id: reportOrderData["orderID"],       //支付中心订单ID
+			gameid: Utils.nullToDefault(reportOrderData["gameID"], 0),    //下单时所在的游戏ID
+			level: Utils.nullToDefault(reportOrderData["levelID"], 0),     //下单时所在的房间等级
+			gameparty_anto: "",                 //下单时底注场
+			gameparty_pname: "",                 //场景，大厅、游戏场、比赛场
+			gameparty_subname: "",               //下单时牌局场二级分类，比如游戏场的新手场，初级场，高级场，淘汰场，即：level对应的名称
+			gameparty_gsubname: Utils.nullToDefault(reportOrderData["matchName"], ""), //比赛名称  
+			bankrupt: GCache.BankrupData.checkIsBankrupt(GCache.User.getUserMoneyByID(0)) == true ? 1 : 0,  //下单时用户是否处于破产状态（ 0:否, 1：是 ）
+			pay_scene: sceneType,                 //付费场景，在哪个游戏入口下单（如游戏界面、结算界面、降级充值、破产充值、商城）
+			pay_scene_type: sceneType,
+			pm_name: Utils.nullToDefault(reportOrderData["pmode"], 0),           //下单时所用的支付方式名称（支付宝，银联啥的）
+			currency_type: Utils.number_valueOf(reportOrderData["currency"], 1),  //币种类型，比如F币，人民币
+			currency_num: Utils.number_valueOf(reportOrderData["pamount"], 0),    //币种数量
+			item_category: Utils.number_valueOf(reportOrderData["scene"], 1),     //商品场景：1 银币 2 vip 3 道具 12 金条 999 代理年卡
+			item_id: Utils.number_valueOf(reportOrderData["id"]),              //购买物品gid, 
+			item_num: Utils.number_valueOf(reportOrderData["pchips"]),
+			platform_order_id: "",                //平台订单流水号
+			fee: 0,                               //手续费用
+			is_pay_done: 0,                       //是否支付完成 0为创建订单 1为支付完成
+
+			award_type: [],
+			match_type: 0,
+		}
+		Logger.logPay("上报数据：", body)
+		// local sceneType, reprotData = RechargeDataInterface.getInstance():getSceneType();
+		// --body
+		// local param = {};
+		// param.order_id = orderData.orderinfo.ORDER;--支付中心订单ID
+		// param.gameid = reprotData.gameId or 0;--下单时所在的游戏ID
+		// param.level = reprotData.levelId or 0;--下单时所在的房间等级
+		// param.gameparty_anto = "";--下单时底注场
+		// local gsubname = reprotData.matchName;
+		// param.gameparty_pname = ""; -- 场景，大厅、游戏场、比赛场
+		// param.gameparty_subname = ""; -- 下单时牌局场二级分类，比如游戏场的新手场，初级场，高级场，淘汰场，即：level对应的名称
+		// param.gameparty_gsubname = gsubname; --  比赛名称   
+
+		// param.bankrupt = kBankruptDataInterface:checkIsBankrupt(kUserInfoData:getMoney()) == true and 1 or 0 ; --下单时用户是否处于破产状态（ 0:否, 1：是 ）
+		// param.pay_scene = sceneType;--付费场景，在哪个游戏入口下单（如游戏界面、结算界面、降级充值、破产充值、商城）
+		// param.pm_name = orderData.orderinfo.PMODE; --下单时所用的支付方式名称（支付宝，银联啥的） 
+		// param.currency_type = curPaymentInfo.goodInfo.currency; --币种类型，比如F币，人民币
+		// param.currency_num = orderData.orderinfo.PAMOUNT;-- 币种数量
+		// param.item_category = curPaymentInfo.goodInfo.scene;-- 场景：1 银币 2 vip 3 道具 12 金条 999 代理年卡
+		// param.item_id = curPaymentInfo.goodInfo.id;  --购买物品id, 当购买虚拟道具时，填写相关道具id 
+		// param.item_num =  orderData.orderinfo.PCHIPS;  --购买物品数量
+		// param.platform_order_id = ""; --平台订单流水号
+		// param.fee = 0;     --手续费用
+		// param.is_pay_done = 0;--是否支付完成 0为创建订单 1为支付完成
+		// param.pay_scene_type = sceneType;--付费场景，在哪个游戏入口下单（如游戏界面、结算界面、降级充值、破产充值、商城）
+		// param.award_type = reprotData.matchAwardsList or {}; -- 比赛奖励
+		// param.match_type = reprotData.matchType or 0; -- 比赛类型
+		// param.gameparty_gsubname = reprotData.matchName or self:getCurMatchName(); -- 比赛名称
+
+		// OnlineSocketManager.getInstance():sendMsg(PHP_ROOM_PAY_SEND_ORDER,param);
+
+		let sendMsg = {
+			cmd: GlobalCMD.PHP_ROOM_PAY_SEND_ORDER,
+			body: body,
+		}
+		EventManager.dispatch(AppEvent.NET_SEND_MSG, sendMsg);
+		let userId = GCache.User.getUserMid();
+		EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.user_pay, body: {'userId': userId, orderID: body.order_id} , isFouce:true });
+		// 腾讯广告上报
+		EventManager.dispatch(AppEvent.NET_REQ_REPORT_TX_GD, TXGDActionType.PURCHASE,{
+			orderID: body.order_id || 0,
+			pamount: body.currency_num || 0
+		});
+
+	}
+
+	/** 支付订单上报回调 */
+	respReportPayOrder(event, isSuccess, respData, reqData) {
+		Logger.logPay(`支付订单上报回调结果:${isSuccess},返回数据:`, respData);
+
+	}
+
+	/** 腾讯广告数据上报 */
+	reqTXGDReport(event, actionType, param){
+		let userId = GCache.User.getUserMid();
+		let timeEx = new Date().getTime();
+		let traceId = LocalStorage.get(StoreKey.USER_TRACE_ID, null);
+		EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_1, body: {'userId': userId, 'timeEx':timeEx, 'query': traceId} , isFouce:true });
+		if(!traceId){
+			return;
+		}
+		console.log("腾讯广告数据上报", actionType, param);
+		let data = {
+			"actions": [{
+				"action_time": Utils.time(),
+				"user_id": {
+					"wechat_openid": Platform.PLogInfo && Platform.PLogInfo.openId || "",
+					"wechat_app_id": ClientInfo.WX_AppID
+				},
+				"action_type": actionType || "",
+				"trace": {
+					"click_id": traceId
+				}
+			}]
+		}
+		if(actionType === TXGDActionType.PURCHASE){
+			data["actions"][0]["action_param"] = {
+				value: param["pamount"] * 100,
+				orderId: param["orderID"],
+			}
+		}
+		EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_4, body: {'userId': userId, 'timeEx':timeEx, 'traceId': traceId, 'data': data} , isFouce:true });
+		// let http = new HttpRequest();
+		// http.post("http://tracking.e.qq.com/conv", data,
+		// 	(res) => {
+		// 		if (res && res["code"] == 0) {
+		// 			Logger.logPlatform(`Success:腾讯广告数据上报成功`, res);
+		// 			EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_2, body: {'userId': userId, 'timeEx':timeEx, 'traceId': traceId, 'data': data, 'res': res, 'result': "Success"} , isFouce:true });
+		// 		}else{
+		// 			Logger.logPlatform(`Fail:腾讯广告数据上报`, res);
+		// 			EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_3, body: {'userId': userId, 'timeEx':timeEx, 'traceId': traceId, 'data': data, 'res': res, 'result': "Fail"} , isFouce:true });
+		// 		}
+		// 	}, (res) => {
+		// 		Logger.logPlatform(`Fail:腾讯广告数据上报`, res);
+		// 		EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_3, body: {'userId': userId, 'timeEx':timeEx, 'traceId': traceId, 'data': data, 'res': res, 'result': "Fail"} , isFouce:true });
+		// 	}, 'json')
+
+		Platform.request(
+			"https://tracking.e.qq.com/conv",
+			function (res) {
+				if (res.data.code == 0) {
+					Logger.logPlatform(`Success:腾讯广告数据上报成功`, res);
+					EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_2, body: {'userId': userId, 'timeEx':timeEx, 'traceId': traceId, 'data': data, 'res': res, 'result': "Success"} , isFouce:true });
+				}else{
+					Logger.logPlatform(`Fail:腾讯广告数据上报`, res);
+					EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_3, body: {'userId': userId, 'timeEx':timeEx, 'traceId': traceId, 'data': data, 'res': res, 'result': "Fail"} , isFouce:true });
+				}
+			},
+			function (res) {
+				Logger.logPlatform(`Fail:腾讯广告数据上报`, res);
+				EventManager.dispatch(AppEvent.REPORT_CLIENT_CLICK, { eventID: ReportConfig.txgg_report_3, body: {'userId': userId, 'timeEx':timeEx, 'traceId': traceId, 'data': data, 'res': res, 'result': "Fail"} , isFouce:true });
+			},
+			function (res) {
+				console.log('compres', res);
+			},
+			data,
+			{
+				'content-type':'application/json',
+				'cache-control': 'no-cache'
+			},
+			6000,
+			'POST',
+			"json",
+			"text"
+		);
+	}
+
+	/**
+     * 请求事件上报接口
+     * @param event 
+     * @param param 
+     * @returns 
+     */
+    reqReportClick(event, param: inf_ClickReport) { 
+        if (Utils.table_isEmpty(param) == true) {
+        	return;
+        }
+        if (param.eventID == null || Utils.string_isEmpty(param.eventID)) {
+        	return;
+        }
+        let actionID = Number(param.eventID);
+        let item = this.__genPackageBody(actionID, param.body);
+        this._tempClientClickList.push(item);
+        if (this.__checkCanReport(param["isFouce"]) == false) {
+        	return;
+        }
+        //开始上报
+        this.__startReport();
+		console.log("bud开始上报成功:", param);
+    }
+
+    /**
+     * 上报请求响应
+     * @param event 
+     * @param isSuccess 
+     * @param respData 
+     * @param reqData 
+     */
+    respReportClick(event, isSuccess, respData, reqData) {
+        if (isSuccess) {
+            this._lastReportTime = Utils.timeEx();
+            this._tempClientClickList.splice(0, this._reportRows);
+            console.log("bud上报成功:", reqData, respData);
+        } else {
+            console.log("bud上报失败:", reqData, respData);
+        }  
+    }
+
+    /** 执行上报 */
+    private __startReport() {
+    	let max = (this._tempClientClickList.length >= this._maxSize ? this._maxSize : this._tempClientClickList.length);
+    	let tempList = this._tempClientClickList.slice(0, max);
+    	if (tempList.length <= 0) {
+    		return;
+        }
+        //如果条数太多了,久未上报成功,那就清空
+        if (tempList.length > this._maxRows) {
+            console.log("上报数据:清空");
+            this._tempClientClickList.splice(0, tempList.length);
+            return;
+        }
+        this.print("开始上报客户端点击事件==>", tempList);
+        this._reportRows = tempList.length;
+        let appid = GCache.User.getUserAppID();
+        let body = {
+            list: Encrypt.JsonEncode(tempList),      
+            appid: appid,
+        };
+        let sendMsg = {
+            cmd: GlobalCMD.PHP_CLICK_REPORT,
+            body: body,
+        }
+        this.print("reqReportClick", sendMsg);
+        EventManager.dispatch(AppEvent.NET_SEND_MSG, sendMsg);
+    }
+
+	/**
+     * 检查是否可以上报
+     * @param isFouce 是否强制
+     * @returns 
+     */
+    private __checkCanReport(isFouce: boolean = false) {
+        //空数据、网络异常时不上报
+        if (this._tempClientClickList.length == 0 || Network.instance.state != NetworkState.ONLINE) {
+            return false;
+        }
+        // 非强制上报时数据不足不上报
+        if (isFouce == false && this._tempClientClickList.length < this._maxSize) {
+            return false;
+        }
+        //如果上次上报事件不为空 且 当前时间比上次上报
+        if (this._lastReportTime != 0 && (Utils.timeEx() - this._lastReportTime) < this._reportTimeSpance) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * 组装数据
+     * @param eventID 
+     * @param param 
+     * @returns 
+     */
+    private __genPackageBody(eventID, param = null) {
+        console.log("包装数据:",eventID, param)
+    	let body = {
+    		act_id: eventID,
+    		lts_at: Utils.time(),
+    	};
+        if (Utils.table_isEmpty(param) == false) {
+    		// --渗透参数
+    		body["gsubname"] = Encrypt.JsonEncode(param);
+        }
+    	return body;
+    }
+
+
+
+}
+

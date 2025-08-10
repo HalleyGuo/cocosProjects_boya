@@ -1,0 +1,30 @@
+/**
+ * Name = <%Name%>
+ * URL = <%URL%>
+ * Time = <%DateTime%>
+ * Author = <%Author%>
+ * 控制器
+ */
+
+import { BaseControll } from "../framework/vc/BaseController";
+
+ 
+export class <%Name%> extends BaseControll{
+	private static _instance = null;
+    public static get instance(): <%Name%> {
+        if (!this._instance || this._instance == null) {
+            this._instance = new <%Name%>("<%Name%>");
+        }
+        return this._instance;
+    }
+	//实例化
+	constructor(name:string){
+		super(name)
+	};
+	/**初始化添加事件绑定 */
+	protected onInitModuleEvent(): void {
+
+	}
+	
+}
+

@@ -1,0 +1,20 @@
+/**
+ * Name = <%Name%>
+ * URL = <%URL%>
+ * Time = <%DateTime%>
+ * Author = <%Author%>
+ *
+ */
+ 
+export class <%Name%> extends BaseCache {
+	/** 用户类 */
+    private __User: User = null;
+    
+	/** 实例化 */
+	constructor(superClass) {
+        super("<%Name%>");
+        this.__User = superClass;
+	};
+
+}
+

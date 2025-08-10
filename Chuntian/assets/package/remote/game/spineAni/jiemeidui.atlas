@@ -1,0 +1,104 @@
+
+jiemeidui.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+SZ_cat_l
+  rotate: true
+  xy: 77, 24
+  size: 46, 65
+  orig: 46, 65
+  offset: 0, 0
+  index: -1
+SZ_cat_l_eye_l
+  rotate: false
+  xy: 119, 2
+  size: 10, 7
+  orig: 10, 7
+  offset: 0, 0
+  index: -1
+SZ_cat_l_eye_r
+  rotate: true
+  xy: 132, 12
+  size: 10, 6
+  orig: 10, 6
+  offset: 0, 0
+  index: -1
+SZ_cat_l_weiba
+  rotate: false
+  xy: 2, 8
+  size: 38, 14
+  orig: 38, 14
+  offset: 0, 0
+  index: -1
+SZ_cat_l_zui
+  rotate: false
+  xy: 42, 7
+  size: 32, 15
+  orig: 32, 22
+  offset: 0, 7
+  index: -1
+SZ_cat_r
+  rotate: true
+  xy: 2, 24
+  size: 46, 73
+  orig: 46, 73
+  offset: 0, 0
+  index: -1
+SZ_cat_r_eye_l
+  rotate: false
+  xy: 140, 12
+  size: 6, 10
+  orig: 6, 10
+  offset: 0, 0
+  index: -1
+SZ_cat_r_eye_r
+  rotate: false
+  xy: 131, 2
+  size: 9, 7
+  orig: 9, 7
+  offset: 0, 0
+  index: -1
+SZ_cat_r_ling
+  rotate: false
+  xy: 119, 11
+  size: 11, 11
+  orig: 11, 11
+  offset: 0, 0
+  index: -1
+SZ_cat_r_weiba
+  rotate: true
+  xy: 148, 10
+  size: 22, 43
+  orig: 22, 43
+  offset: 0, 0
+  index: -1
+SZ_cat_r_zui
+  rotate: false
+  xy: 76, 6
+  size: 26, 16
+  orig: 26, 16
+  offset: 0, 0
+  index: -1
+SZ_text2
+  rotate: false
+  xy: 2, 72
+  size: 190, 54
+  orig: 240, 62
+  offset: 25, 4
+  index: -1
+SZ_xin
+  rotate: false
+  xy: 104, 8
+  size: 13, 14
+  orig: 13, 14
+  offset: 0, 0
+  index: -1
+light_00000
+  rotate: true
+  xy: 144, 34
+  size: 36, 35
+  orig: 43, 43
+  offset: 3, 4
+  index: -1
